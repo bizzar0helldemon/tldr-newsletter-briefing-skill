@@ -70,11 +70,11 @@ Plans:
   1. A single skill invocation with topic + audience produces a 5-8 item briefing in clean markdown
   2. Items are grouped by category with consistent headers, separators, and structure
   3. The SKILL.md orchestrator correctly sequences research, summarize, and format primitives end-to-end
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 04-01: Format primitive and category grouping
-- [ ] 04-02: SKILL.md orchestrator wiring and end-to-end test
+- [ ] 04-01-PLAN.md — Format primitive Instructions section with category grouping and dual-format rendering
+- [ ] 04-02-PLAN.md — SKILL.md orchestrator data-flow annotations, completion summary, and output directory setup
 
 ### Phase 5: Documentation and Polish
 **Goal**: A hiring manager can understand the project's value, architecture, and quality within 60 seconds of opening the README
