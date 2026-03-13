@@ -12,7 +12,7 @@ This roadmap delivers a composable Claude Code SKILL.md that automates newslette
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Skill Architecture** - Design composable structure, file scaffolding, and primitive boundaries
+- [x] **Phase 1: Skill Architecture** - Design composable structure, file scaffolding, and primitive boundaries ✓ 2026-03-13
 - [ ] **Phase 2: Research Primitive** - Web search and URL ingestion producing structured research data
 - [ ] **Phase 3: Summarize Primitive** - Transform research into TLDR-voiced newsletter items
 - [ ] **Phase 4: Format and Orchestrate** - Assemble output and wire the full pipeline
@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-01: Project scaffolding and SKILL.md frontmatter
-- [ ] 01-02: Primitive file structure and data contracts
+- [x] 01-02: Primitive file structure and data contracts
 
 ### Phase 2: Research Primitive
 **Goal**: Users can trigger topic research that produces structured, source-backed data from the web
@@ -98,7 +98,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Skill Architecture | 1/2 | In progress | - |
+| 1. Skill Architecture | 2/2 | Complete | 2026-03-13 |
 | 2. Research Primitive | 0/2 | Not started | - |
 | 3. Summarize Primitive | 0/2 | Not started | - |
 | 4. Format and Orchestrate | 0/2 | Not started | - |
