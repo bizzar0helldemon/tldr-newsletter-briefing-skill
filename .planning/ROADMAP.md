@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Skill Architecture** - Design composable structure, file scaffolding, and primitive boundaries ✓ 2026-03-13
 - [x] **Phase 2: Research Primitive** - Web search and URL ingestion producing structured research data ✓ 2026-03-13
-- [ ] **Phase 3: Summarize Primitive** - Transform research into TLDR-voiced newsletter items
+- [x] **Phase 3: Summarize Primitive** - Transform research into TLDR-voiced newsletter items ✓ 2026-03-13
 - [ ] **Phase 4: Format and Orchestrate** - Assemble output and wire the full pipeline
 - [ ] **Phase 5: Documentation and Polish** - README, example output, and portfolio-quality finish
 
@@ -60,7 +60,7 @@ Plans:
 **Plans:** 1 plan
 
 Plans:
-- [ ] 03-01-PLAN.md — Complete summarization workflow with few-shot examples, category decision tree, and Quick Links handling
+- [x] 03-01-PLAN.md — Complete summarization workflow with few-shot examples, category decision tree, and Quick Links handling
 
 ### Phase 4: Format and Orchestrate
 **Goal**: The full pipeline is invocable as a single skill and produces a complete, categorized briefing
@@ -99,6 +99,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Skill Architecture | 2/2 | Complete | 2026-03-13 |
 | 2. Research Primitive | 2/2 | Complete | 2026-03-13 |
-| 3. Summarize Primitive | 0/1 | Not started | - |
+| 3. Summarize Primitive | 1/1 | Complete | 2026-03-13 |
 | 4. Format and Orchestrate | 0/2 | Not started | - |
 | 5. Documentation and Polish | 0/2 | Not started | - |
