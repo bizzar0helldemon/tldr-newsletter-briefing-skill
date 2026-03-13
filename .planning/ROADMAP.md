@@ -43,7 +43,7 @@ Plans:
   1. User can provide a topic and audience and receive structured research items sourced from real web results
   2. User can provide URLs directly and have those articles ingested into the same structured format
   3. Each research item includes title, source URL, date, key facts, and significance — not prose paragraphs
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
 - [ ] 02-01: Web search research logic and structured output
