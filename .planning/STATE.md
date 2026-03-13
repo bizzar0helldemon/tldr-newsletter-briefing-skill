@@ -5,32 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** Demonstrate composable systems thinking -- small, reusable primitives that combine into powerful capabilities
-**Current focus:** Phase 1: Skill Architecture -- COMPLETE
+**Current focus:** Phase 2: Research Primitive -- In Progress
 
 ## Current Position
 
-Phase: 1 of 5 (Skill Architecture) -- COMPLETE
-Plan: 2 of 2 in current phase
-Status: Phase complete
-Last activity: 2026-03-13 -- Completed 01-02-PLAN.md
+Phase: 2 of 5 (Research Primitive)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-03-13 -- Completed 02-01-PLAN.md
 
-Progress: [██░░░░░░░░] 20%
+Progress: [███░░░░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
+- Total plans completed: 3
 - Average duration: 1 min
-- Total execution time: 2 min
+- Total execution time: 3 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Skill Architecture | 2/2 | 2 min | 1 min |
+| 2. Research Primitive | 1/2 | 1 min | 1 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (1 min), 01-02 (1 min)
+- Last 5 plans: 01-01 (1 min), 01-02 (1 min), 02-01 (1 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -50,6 +51,8 @@ Recent decisions affecting current work:
 - [01-02]: URL ingestion lives within research.md rather than as separate primitive
 - [01-02]: Output contracts use structured markdown, not JSON/YAML
 - [01-02]: voice.md kept compact as Claude generation reference
+- [02-01]: URL ingestion added as explicit Step 2 in research instructions (was in approach notes, needed for `urls` parameter support)
+- [02-01]: 6 steps instead of 5 to give URL ingestion its own step for clarity
 
 ### Pending Todos
 
@@ -62,5 +65,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-13
-Stopped at: Completed Phase 1 (Skill Architecture)
-Resume file: Phase 2 plans (research implementation)
+Stopped at: Completed 02-01 (web search research logic)
+Resume file: 02-02-PLAN.md (URL ingestion and unified output)

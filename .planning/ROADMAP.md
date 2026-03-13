@@ -46,7 +46,7 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 02-01: Web search research logic and structured output
+- [x] 02-01: Web search research logic and structured output
 - [ ] 02-02: URL ingestion and unified output contract
 
 ### Phase 3: Summarize Primitive
@@ -99,7 +99,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Skill Architecture | 2/2 | Complete | 2026-03-13 |
-| 2. Research Primitive | 0/2 | Not started | - |
+| 2. Research Primitive | 1/2 | In progress | - |
 | 3. Summarize Primitive | 0/2 | Not started | - |
 | 4. Format and Orchestrate | 0/2 | Not started | - |
 | 5. Documentation and Polish | 0/2 | Not started | - |
