@@ -72,25 +72,25 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ARCH-01 | — | Pending |
-| ARCH-02 | — | Pending |
-| ARCH-03 | — | Pending |
-| RSRC-01 | — | Pending |
-| RSRC-02 | — | Pending |
-| RSRC-03 | — | Pending |
-| SUMM-01 | — | Pending |
-| SUMM-02 | — | Pending |
-| SUMM-03 | — | Pending |
-| OUTP-01 | — | Pending |
-| OUTP-02 | — | Pending |
-| DOCS-01 | — | Pending |
-| DOCS-02 | — | Pending |
+| ARCH-01 | Phase 1: Skill Architecture | Pending |
+| ARCH-02 | Phase 1: Skill Architecture | Pending |
+| ARCH-03 | Phase 1: Skill Architecture | Pending |
+| RSRC-01 | Phase 2: Research Primitive | Pending |
+| RSRC-02 | Phase 2: Research Primitive | Pending |
+| RSRC-03 | Phase 2: Research Primitive | Pending |
+| SUMM-01 | Phase 3: Summarize Primitive | Pending |
+| SUMM-02 | Phase 3: Summarize Primitive | Pending |
+| SUMM-03 | Phase 3: Summarize Primitive | Pending |
+| OUTP-01 | Phase 4: Format and Orchestrate | Pending |
+| OUTP-02 | Phase 4: Format and Orchestrate | Pending |
+| DOCS-01 | Phase 5: Documentation and Polish | Pending |
+| DOCS-02 | Phase 5: Documentation and Polish | Pending |
 
 **Coverage:**
 - v1 requirements: 13 total
-- Mapped to phases: 0
-- Unmapped: 13 (pending roadmap creation)
+- Mapped to phases: 13
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-13*
-*Last updated: 2026-03-13 after initial definition*
+*Last updated: 2026-03-13 after roadmap creation*
