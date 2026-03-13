@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 ## Current Position
 
 Phase: 1 of 5 (Skill Architecture)
-Plan: 0 of 2 in current phase
-Status: Ready to plan
-Last activity: 2026-03-13 -- Roadmap created
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-03-13 -- Completed 01-01-PLAN.md
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 10%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 1
+- Average duration: 1 min
+- Total execution time: 1 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1. Skill Architecture | 1/2 | 1 min | 1 min |
 
 **Recent Trend:**
-- Last 5 plans: -
-- Trend: -
+- Last 5 plans: 01-01 (1 min)
+- Trend: N/A (first plan)
 
 *Updated after each plan completion*
 
@@ -44,6 +44,9 @@ Recent decisions affecting current work:
 
 - [Roadmap]: 5-phase structure derived from requirement clusters (ARCH, RSRC, SUMM, OUTP, DOCS)
 - [Roadmap]: Format primitive and orchestrator combined into Phase 4 (orchestrator is thin wiring)
+- [01-01]: SKILL.md at project root for hiring manager visibility (not .claude/skills/)
+- [01-01]: Input parameters in body instructions, not custom frontmatter fields
+- [01-01]: Output to output/{topic}-briefing.md, not examples/
 
 ### Pending Todos
 
@@ -56,5 +59,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-13
-Stopped at: Roadmap created, ready to plan Phase 1
-Resume file: None
+Stopped at: Completed 01-01 (SKILL.md orchestrator)
+Resume file: .planning/phases/01-skill-architecture/01-02-PLAN.md
