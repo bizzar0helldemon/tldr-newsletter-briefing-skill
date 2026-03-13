@@ -40,11 +40,75 @@ Produce a list of **5-8 research items** in structured markdown. Each item conta
 
 ## Instructions
 
-> Implementation in Phase 2.
+Follow these steps in order. Derive `current_month` and `current_year` from today's date at runtime.
 
-**Approach notes:**
+### Step 1: Construct Search Queries
 
-1. **Web search strategy** -- construct targeted queries combining topic, audience context, and recency signals. Run multiple queries to cover different angles.
-2. **URL ingestion** -- if user provides URLs, fetch and extract article content directly. This lives within the research primitive rather than as a separate file, since ingestion and search are tightly coupled steps in the same data-gathering concern.
-3. **Deduplication** -- detect and merge items covering the same underlying story from different sources. Prefer primary sources over aggregator coverage.
-4. **Relevance filtering** -- score items by relevance to the stated topic and audience. Drop items that are tangential or outdated. Target 5-8 high-signal items.
+Build 3 targeted search queries from the provided `topic` and `audience` parameters:
+
+1. **Broad recent coverage:** `"{topic} latest news {current_month} {current_year}"`
+2. **Audience-targeted angle:** `"{topic} for {audience} {current_year}"`
+3. **Event and launch focused:** `"{topic} announced released launched {current_year}"`
+
+Run each query using the WebSearch tool. Do NOT use `allowed_domains` or `blocked_domains` unless the user specified domain restrictions in the input.
+
+### Step 2: Ingest User-Provided URLs
+
+If the user supplied a `urls` list in the input, fetch each URL using WebFetch with the following prompt:
+
+> "Extract from this article: 1) The article title, 2) Publication date (YYYY-MM-DD), 3) A 2-3 sentence factual summary, 4) 3-5 key facts with specific numbers, names, dates, or versions."
+
+Add each fetched article as a candidate item alongside the search results from Step 1. User-provided URLs bypass the triage filters in Step 3 -- they are always included in the candidate pool since the user explicitly selected them.
+
+### Step 3: Triage Search Results
+
+From all search results across the 3 queries, collect candidate items. For each candidate, extract:
+
+- **Title** from the search result title
+- **Source URL** from the search result link
+- **Preliminary summary** from the search snippet
+
+Discard candidates that match any of the following:
+
+- Wikipedia or encyclopedia entries
+- Vendor marketing pages without news content (product landing pages, pricing pages, feature lists)
+- Results older than 60 days based on date signals in the snippet
+- Duplicates of an already-collected candidate (same URL or clearly the same underlying story)
+
+Do NOT WebFetch search result URLs at this stage. Search snippets contain enough information for triage. WebFetch is reserved for user-provided URLs (handled in Step 2) and for enrichment of thin candidates (handled in Step 4).
+
+### Step 4: Populate Structured Items
+
+For each triaged candidate (target 8-12 candidates at this stage), populate the Output Template fields:
+
+- **title:** Rewrite the search result title into a clear, descriptive headline. Be informative, not clickbait. Example: "OpenAI Releases GPT-5 with Native Tool Use" rather than "This Changes Everything."
+- **source_url:** The original URL from the search result.
+- **date:** Extract from the search snippet if available in any recognizable date format. Convert to YYYY-MM-DD. If no date is discernible, mark as "unknown."
+- **summary:** Write a 2-3 sentence factual summary based on the search snippet. No editorial voice -- state what happened and why it matters factually.
+- **key_facts:** Extract 3-5 specific facts from the snippet -- numbers, names, dates, versions, measurements, funding amounts, user counts.
+
+If a candidate has fewer than 3 key facts extractable from the snippet, use WebFetch to fetch the source URL with this prompt:
+
+> "Extract from this article: 1) Publication date (YYYY-MM-DD), 2) A 2-3 sentence factual summary, 3) 3-5 key facts with specific numbers, names, dates, or versions."
+
+Use the fetched data to fill in missing fields. If WebFetch fails or returns insufficient data, keep the candidate only if it has at least 2 key facts and a complete summary.
+
+### Step 5: Deduplicate and Filter
+
+Group items by the underlying event or announcement they cover. Different outlets reporting the same story are duplicates -- group by story, not by URL.
+
+For each group of duplicates, keep the single best item based on this priority:
+
+1. **Primary source** -- official blog posts, press releases, or the announcing organization's own page
+2. **Completeness** -- the item with the most populated key facts
+3. **Recency** -- the most recently published version
+
+After deduplication, score remaining items for audience relevance. For each item, ask: would a `{audience}` professional find this directly relevant to their work or interests? Items that are tangential to the audience's daily concerns should be dropped.
+
+Select the top 5-8 items by relevance. If fewer than 5 items remain after filtering, relax the relevance threshold slightly and include the next-best candidates.
+
+### Step 6: Format Output
+
+Format each selected item using the Output Template defined in the Output Contract section above. Separate items with a blank line between each one. Do not add any wrapper, header, or footer -- output only the list of structured items.
+
+The output of the research primitive is this list of structured items. It will be consumed by the summarize primitive next.
