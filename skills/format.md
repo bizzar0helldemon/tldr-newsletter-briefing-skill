@@ -31,7 +31,7 @@ A single markdown document with the following structure:
 1. **Briefing header** -- topic, date, and item count
 2. **Items grouped by category** with category headers (H2)
 3. **Each item formatted consistently** -- headline as H3, summary paragraph, bullet list, TLDR line, source link
-4. **Category order:** Big Tech and Startups, AI and Machine Learning, Programming Frameworks and Libraries, Science and Futuristic Technology, Miscellaneous, Quick Links
+4. **Category order:** Big Tech and Startups, AI and Machine Learning, Programming, Frameworks, and Libraries, Science and Futuristic Technology, Miscellaneous, Quick Links
 5. **Only include categories that have items** -- skip empty categories
 
 ### Output Template
