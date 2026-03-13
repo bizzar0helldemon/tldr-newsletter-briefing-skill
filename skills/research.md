@@ -40,6 +40,8 @@ Produce a list of **5-8 research items** in structured markdown. Each item conta
 
 ## Instructions
 
+This primitive handles two input paths: **web search** (always runs) and **URL ingestion** (runs only if the user provided URLs). Both paths produce items in the same structured format, which are merged before deduplication.
+
 Follow these steps in order. Derive `current_month` and `current_year` from today's date at runtime.
 
 ### Step 1: Construct Search Queries
@@ -54,11 +56,30 @@ Run each query using the WebSearch tool. Do NOT use `allowed_domains` or `blocke
 
 ### Step 2: Ingest User-Provided URLs
 
-If the user supplied a `urls` list in the input, fetch each URL using WebFetch with the following prompt:
+If the user supplied a `urls` list in the input, process each URL in this step. If no URLs were provided, skip to Step 3.
 
-> "Extract from this article: 1) The article title, 2) Publication date (YYYY-MM-DD), 3) A 2-3 sentence factual summary, 4) 3-5 key facts with specific numbers, names, dates, or versions."
+For each user-provided URL, call WebFetch with the URL and the following prompt:
 
-Add each fetched article as a candidate item alongside the search results from Step 1. User-provided URLs bypass the triage filters in Step 3 -- they are always included in the candidate pool since the user explicitly selected them.
+> Extract from this article:
+> 1. Article title
+> 2. Publication date (YYYY-MM-DD format, or "unknown" if not found)
+> 3. A 2-3 sentence factual summary -- what happened and why it matters
+> 4. 3-5 key facts: specific numbers, names, dates, versions, or measurements
+>
+> Return in this exact format:
+> Title: ...
+> Date: ...
+> Summary: ...
+> Key facts:
+> - ...
+> - ...
+> - ...
+
+Parse the WebFetch response into a candidate item matching the same structure as search-discovered candidates: title, source_url (the user-provided URL), date, summary, and key_facts.
+
+**Fallback handling:** If WebFetch fails for a URL (returns an error or empty content), do NOT stop the research process. Instead, log a note: "**Note:** Could not fetch [URL] -- the site may require authentication or block automated access. Skipping this URL." Continue with the remaining URLs.
+
+Add all successfully ingested URL items to the candidate pool alongside search-discovered candidates. User-provided URLs bypass the triage filters in Step 3 -- they are always included in the candidate pool since the user explicitly selected them.
 
 ### Step 3: Triage Search Results
 
@@ -79,6 +100,8 @@ Do NOT WebFetch search result URLs at this stage. Search snippets contain enough
 
 ### Step 4: Populate Structured Items
 
+URL-ingested items (from Step 2) already have fully populated fields from WebFetch extraction. This step applies only to search-discovered candidates that need field population from snippets.
+
 For each triaged candidate (target 8-12 candidates at this stage), populate the Output Template fields:
 
 - **title:** Rewrite the search result title into a clear, descriptive headline. Be informative, not clickbait. Example: "OpenAI Releases GPT-5 with Native Tool Use" rather than "This Changes Everything."
@@ -94,6 +117,8 @@ If a candidate has fewer than 3 key facts extractable from the snippet, use WebF
 Use the fetched data to fill in missing fields. If WebFetch fails or returns insufficient data, keep the candidate only if it has at least 2 key facts and a complete summary.
 
 ### Step 5: Deduplicate and Filter
+
+URL-ingested items and search-discovered items are in the same candidate pool. Apply deduplication across both -- a user-provided URL may cover the same story as a search result. Prefer the user-provided URL version when stories overlap, since the user explicitly requested it.
 
 Group items by the underlying event or announcement they cover. Different outlets reporting the same story are duplicates -- group by story, not by URL.
 
