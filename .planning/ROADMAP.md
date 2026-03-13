@@ -29,7 +29,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. `skills/` directory contains research.md, summarize.md, and format.md files with defined input/output contracts
   3. SKILL.md body is under 500 lines with substantive instructions pushed to reference files
   4. Each primitive file defines what it accepts and what it produces, independent of the others
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
 - [ ] 01-01: Project scaffolding and SKILL.md frontmatter
