@@ -77,4 +77,68 @@ A single markdown document with the following structure:
 
 ## Instructions
 
-> Implementation in Phase 4.
+### Step 1: Collect Category Groups
+
+Organize the input items by their `category` field into groups. Use this fixed priority order:
+
+1. Big Tech and Startups
+2. AI and Machine Learning
+3. Programming, Frameworks, and Libraries
+4. Science and Futuristic Technology
+5. Miscellaneous
+6. Quick Links
+
+Only include categories that have at least one item. Skip empty categories entirely.
+
+### Step 2: Render the Briefing Header
+
+Output the document header using the topic and date parameters:
+
+```
+# TLDR Briefing: {topic}
+
+**Date:** {date} | **Items:** {count}
+```
+
+The item count includes ALL items across every category -- both full entries and Quick Links entries.
+
+Follow the header with a horizontal rule (`---`).
+
+### Step 3: Render Each Category Section
+
+For each non-empty category in priority order, render an H2 header with the category name, then render each item using the appropriate format.
+
+**Full item format** (all categories except Quick Links):
+
+```
+### {headline}
+
+{summary}
+
+- {detail bullet 1}
+- {detail bullet 2}
+
+**TLDR:** {tldr}
+
+[Source]({source_url})
+```
+
+Render each field as-is from the input. Do not rewrite headlines, summaries, detail bullets, or TLDR lines. This is an assembly step, not an editing step.
+
+**Quick Links format:**
+
+```
+- **{headline}** -- {summary} ([source]({source_url}))
+```
+
+Quick Links items render as single-line bullet entries. Do not force them into the full item template.
+
+**Metadata stripping:** The summarize primitive outputs items with a `*Category: X | Source: [link](URL)*` metadata line. Do NOT include this metadata line in the formatted output. The category is already represented by the H2 section header, and the source URL is rendered separately as `[Source]({URL})` for full items or inline `([source]({URL}))` for Quick Links.
+
+### Step 4: Place Separators
+
+Place a horizontal rule (`---`) between each category section. Do NOT place horizontal rules between items within the same category. Items within a category flow together without separators.
+
+Pattern: `header --- category1 --- category2 --- category3`
+
+No trailing rule after the last category.
