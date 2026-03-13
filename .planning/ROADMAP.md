@@ -84,11 +84,11 @@ Plans:
   1. README clearly communicates what the skill does, how to use it, and how the architecture is composable — scannable in under 60 seconds
   2. Example output in `examples/` demonstrates the skill on a real topic with items that match authentic TLDR voice and format
   3. No placeholder text, TODOs, or rough edges exist anywhere in the project
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 05-01: README and architectural documentation
-- [ ] 05-02: Example output generation and hand-editing
+- [ ] 05-01-PLAN.md — README creation and project root cleanup (move PROJECT_SPEC.md, update .gitignore)
+- [ ] 05-02-PLAN.md — Example briefing generation, full-project polish sweep, and final human verification
 
 ## Progress
 
