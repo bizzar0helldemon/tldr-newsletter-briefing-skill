@@ -25,7 +25,9 @@ If the topic is missing, ask for it before proceeding.
 Search the web for 5-8 recent, noteworthy developments on the topic. If the user
 provided URLs, fetch and ingest those articles alongside search results. Produce
 structured research items with titles, source URLs, dates, factual summaries, and
-key facts. No editorial voice at this stage.
+key facts. No editorial voice at this stage. This step produces a list of
+structured research items. Carry the full list forward to Step 2, along with
+the audience parameter.
 
 Full instructions: [skills/research.md](skills/research.md)
 
@@ -35,7 +37,9 @@ Transform each research item into a TLDR-style newsletter entry. Each entry gets
 a punchy headline, 1-2 sentence summary, 2-4 key detail bullets, and a single-
 sentence TLDR line. Assign each item to a category (Big Tech & Startups, AI,
 Programming, Science & Futuristic Technology, Miscellaneous). Follow the shared
-voice guidelines for tone.
+voice guidelines for tone. Pass all research items from Step 1 and the audience
+parameter to the summarize primitive. This step produces a list of TLDR-formatted
+items with category assignments. Carry the full list forward to Step 3.
 
 Full instructions: [skills/summarize.md](skills/summarize.md)
 
@@ -43,12 +47,26 @@ Full instructions: [skills/summarize.md](skills/summarize.md)
 
 Group the summarized items by category. Order sections by editorial priority.
 Add section headers, separators, and a briefing header with the topic, date, and
-audience. Assemble into a clean, scannable markdown document.
+audience. Assemble into a clean, scannable markdown document. Pass all summarized items
+from Step 2, the topic, and today's date to the format primitive. This step
+produces the final markdown document.
 
 Full instructions: [skills/format.md](skills/format.md)
 
 ## Output
 
-Write the final briefing to `output/{topic}-briefing.md` (creating the output
-directory if needed). Present a short summary to the user: topic covered, number
-of items, categories included, and the output file path.
+Generate the filename by lowercasing the topic and replacing spaces with hyphens.
+Example: "AI Agents" becomes `ai-agents-briefing.md`.
+
+Write the final briefing to `output/{slug}-briefing.md`.
+
+After writing the file, present a summary to the user:
+
+```
+**Briefing Complete**
+- **Topic:** {topic}
+- **Audience:** {audience}
+- **Items:** {count} ({N} full entries, {M} quick links)
+- **Categories:** {list of categories that have items}
+- **Output:** `output/{slug}-briefing.md`
+```
