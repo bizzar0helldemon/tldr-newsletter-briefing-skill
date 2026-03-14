@@ -3,56 +3,56 @@
 **Defined:** 2026-03-13
 **Core Value:** Demonstrate composable systems thinking — small, reusable primitives that combine into powerful capabilities
 
-## v1 Requirements
+## v1.0 Requirements (Complete)
 
-Requirements for initial release. Each maps to roadmap phases.
+Shipped 2026-03-13. All verified.
 
 ### Skill Architecture
 
-- [ ] **ARCH-01**: SKILL.md orchestrator with valid YAML frontmatter (name, description, tools)
-- [ ] **ARCH-02**: Reference-file primitives in `skills/` directory (research.md, summarize.md, format.md)
-- [ ] **ARCH-03**: SKILL.md stays under 500 lines with details pushed to reference files
+- [x] **ARCH-01**: SKILL.md orchestrator with valid YAML frontmatter (name, description, tools)
+- [x] **ARCH-02**: Reference-file primitives in `skills/` directory (research.md, summarize.md, format.md)
+- [x] **ARCH-03**: SKILL.md stays under 500 lines with details pushed to reference files
 
 ### Research
 
-- [ ] **RSRC-01**: User can provide a topic and audience to trigger web search for recent developments
-- [ ] **RSRC-02**: User can provide URLs/articles as input instead of or alongside web search
-- [ ] **RSRC-03**: Research primitive outputs structured data (title, source, date, key facts, significance)
+- [x] **RSRC-01**: User can provide a topic and audience to trigger web search for recent developments
+- [x] **RSRC-02**: User can provide URLs/articles as input instead of or alongside web search
+- [x] **RSRC-03**: Research primitive outputs structured data (title, source, date, key facts, significance)
 
 ### Summarization
 
-- [ ] **SUMM-01**: Each item formatted in TLDR style (headline, 1-2 sentence summary, 2-4 key bullets, TLDR line)
-- [ ] **SUMM-02**: Tone matches TLDR voice — informed, concise, peer-to-peer, written by builders for builders
-- [ ] **SUMM-03**: Items assigned to TLDR-style categories (Big Tech & Startups, AI, Programming, etc.)
+- [x] **SUMM-01**: Each item formatted in TLDR style (headline, 1-2 sentence summary, 2-4 key bullets, TLDR line)
+- [x] **SUMM-02**: Tone matches TLDR voice — informed, concise, peer-to-peer, written by builders for builders
+- [x] **SUMM-03**: Items assigned to TLDR-style categories (Big Tech & Startups, AI, Programming, etc.)
 
 ### Output
 
-- [ ] **OUTP-01**: Produces 5-8 briefing items per invocation in clean markdown
-- [ ] **OUTP-02**: Items grouped by category with consistent structure
+- [x] **OUTP-01**: Produces 5-8 briefing items per invocation in clean markdown
+- [x] **OUTP-02**: Items grouped by category with consistent structure
 
 ### Documentation
 
-- [ ] **DOCS-01**: README serves as clean hiring manager entry point (what it does, how to use, architecture overview)
-- [ ] **DOCS-02**: Example output demonstrates real value on a real topic (not placeholder content)
+- [x] **DOCS-01**: README serves as clean hiring manager entry point (what it does, how to use, architecture overview)
+- [x] **DOCS-02**: Example output demonstrates real value on a real topic (not placeholder content)
 
-## v2 Requirements
+## v1.1 Requirements
 
-Deferred to future release. Tracked but not in current roadmap.
+Architecture depth, research enhancements, and documentation capstone.
 
 ### Architecture Depth
 
-- **ARCH-04**: Structured data contracts documented between primitives (input/output specs)
-- **ARCH-05**: Cross-domain reusability explicitly demonstrated (examples of other workflows each primitive could power)
+- [ ] **ARCH-04**: Data contracts formalized with named types (ResearchItem, TLDRItem), required/optional markers, and producer/consumer mapping across all primitives
+- [ ] **ARCH-05**: Cross-domain reusability demonstrated with a working example output on a non-AI topic
 
 ### Research Enhancements
 
-- **RSRC-04**: Deduplication of overlapping stories about the same event
-- **RSRC-05**: Multi-query search strategy (search from multiple angles per topic)
+- [ ] **RSRC-04**: Deduplication enhanced with explicit multi-signal criteria (same-announcement test, source authority, completeness scoring)
+- [ ] **RSRC-05**: Multi-query strategy expanded with 1-2 additional search angles for broader recall
 
 ### Documentation Depth
 
-- **DOCS-03**: DESIGN.md documenting architectural rationale and composability philosophy
-- **DOCS-04**: Explicit connection between design choices and TLDR's hiring needs
+- [ ] **DOCS-03**: DESIGN.md documenting architectural decisions, data flow invariants, and composability rationale (150-line cap, decision log format)
+- [ ] **DOCS-04**: DESIGN.md connects design choices to TLDR's hiring needs (composable skills, non-technical enablement, cross-system reuse)
 
 ## Out of Scope
 
@@ -70,27 +70,41 @@ Deferred to future release. Tracked but not in current roadmap.
 
 Which phases cover which requirements. Updated during roadmap creation.
 
+### v1.0 (Complete)
+
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ARCH-01 | Phase 1: Skill Architecture | Pending |
-| ARCH-02 | Phase 1: Skill Architecture | Pending |
-| ARCH-03 | Phase 1: Skill Architecture | Pending |
-| RSRC-01 | Phase 2: Research Primitive | Pending |
-| RSRC-02 | Phase 2: Research Primitive | Pending |
-| RSRC-03 | Phase 2: Research Primitive | Pending |
-| SUMM-01 | Phase 3: Summarize Primitive | Pending |
-| SUMM-02 | Phase 3: Summarize Primitive | Pending |
-| SUMM-03 | Phase 3: Summarize Primitive | Pending |
-| OUTP-01 | Phase 4: Format and Orchestrate | Pending |
-| OUTP-02 | Phase 4: Format and Orchestrate | Pending |
-| DOCS-01 | Phase 5: Documentation and Polish | Pending |
-| DOCS-02 | Phase 5: Documentation and Polish | Pending |
+| ARCH-01 | Phase 1: Skill Architecture | Complete |
+| ARCH-02 | Phase 1: Skill Architecture | Complete |
+| ARCH-03 | Phase 1: Skill Architecture | Complete |
+| RSRC-01 | Phase 2: Research Primitive | Complete |
+| RSRC-02 | Phase 2: Research Primitive | Complete |
+| RSRC-03 | Phase 2: Research Primitive | Complete |
+| SUMM-01 | Phase 3: Summarize Primitive | Complete |
+| SUMM-02 | Phase 3: Summarize Primitive | Complete |
+| SUMM-03 | Phase 3: Summarize Primitive | Complete |
+| OUTP-01 | Phase 4: Format and Orchestrate | Complete |
+| OUTP-02 | Phase 4: Format and Orchestrate | Complete |
+| DOCS-01 | Phase 5: Documentation and Polish | Complete |
+| DOCS-02 | Phase 5: Documentation and Polish | Complete |
+
+### v1.1 (Active)
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| ARCH-04 | TBD | Pending |
+| ARCH-05 | TBD | Pending |
+| RSRC-04 | TBD | Pending |
+| RSRC-05 | TBD | Pending |
+| DOCS-03 | TBD | Pending |
+| DOCS-04 | TBD | Pending |
 
 **Coverage:**
-- v1 requirements: 13 total
-- Mapped to phases: 13
-- Unmapped: 0
+- v1.0 requirements: 13 total (13 complete)
+- v1.1 requirements: 6 total
+- Mapped to phases: 0 (awaiting roadmap)
+- Unmapped: 6
 
 ---
 *Requirements defined: 2026-03-13*
-*Last updated: 2026-03-13 after roadmap creation*
+*Last updated: 2026-03-13 after v1.1 milestone start*
