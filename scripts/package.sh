@@ -50,11 +50,21 @@ if command -v zip &>/dev/null; then
   echo "=== ZIP contents ==="
   unzip -l "$ZIP_FILE"
 elif command -v powershell.exe &>/dev/null; then
-  # Windows/MINGW fallback using PowerShell
-  DIST_WIN=$(cygpath -w "$DIST_DIR")
-  STAGE_WIN=$(cygpath -w "$STAGE_DIR")
+  # Windows/MINGW fallback using .NET ZipFile API with forward slashes
   ZIP_WIN=$(cygpath -w "$ZIP_FILE")
-  powershell.exe -NoProfile -Command "Compress-Archive -Path '$STAGE_WIN' -DestinationPath '$ZIP_WIN' -Force"
+  STAGE_WIN=$(cygpath -w "$STAGE_DIR")
+  powershell.exe -NoProfile -Command "
+    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    \$zip = [System.IO.Compression.ZipFile]::Open('$ZIP_WIN', 'Create')
+    Get-ChildItem -Path '$STAGE_WIN' -Recurse -File | ForEach-Object {
+      \$relPath = \$_.FullName.Substring('$STAGE_WIN'.Length + 1)
+      \$entryName = '$SKILL_NAME/' + \$relPath.Replace('\\', '/')
+      [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(\$zip, \$_.FullName, \$entryName) | Out-Null
+    }
+    \$zip.Dispose()
+    Write-Host 'ZIP created with forward-slash paths'
+  "
   echo ""
   echo "=== ZIP contents ==="
   powershell.exe -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; \$zip = [System.IO.Compression.ZipFile]::OpenRead('$ZIP_WIN'); \$zip.Entries | ForEach-Object { Write-Host \$_.FullName }; \$zip.Dispose()"
