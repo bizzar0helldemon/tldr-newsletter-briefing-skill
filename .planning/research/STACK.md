@@ -1,173 +1,192 @@
-# Stack Research
+# Stack Research: v1.1 Additions
 
-**Domain:** Claude Code SKILL.md — Newsletter Briefing Automation
+**Domain:** Claude Code SKILL.md -- Newsletter Briefing Automation (v1.1 enhancements)
 **Researched:** 2026-03-13
 **Confidence:** HIGH
 
-## Key Insight: This Is Not a Traditional Software Stack
+## Key Insight: v1.1 Adds Zero New Dependencies
 
-This project is a **Claude Code Skill**, not a traditional application. There is no runtime, no server, no package.json, no database. The "stack" is a set of markdown files, optional scripts, and Claude's built-in capabilities. The entire deliverable is prompt architecture — SKILL.md files that Claude loads and executes using its native tools.
+v1.1 is entirely about **documentation depth and prompt architecture improvements** within the existing SKILL.md framework. There are no new tools, no new libraries, no new runtime capabilities. The "stack" for v1.1 is better-structured markdown, sharper prompt instructions, and new documentation files. Every v1.1 feature is implemented by editing existing `.md` files or creating new `.md` files.
 
-This distinction is critical: the quality bar is about **information architecture, prompt engineering, and composable skill design**, not library selection.
-
----
-
-## Recommended Stack
-
-### Core Technologies
-
-| Technology | Version | Purpose | Why Recommended |
-|------------|---------|---------|-----------------|
-| Claude Code SKILL.md | Agent Skills 2.0 (current) | Skill definition format | The only format. YAML frontmatter + markdown body. Follows the [Agent Skills open standard](https://agentskills.io). Supported across Claude Code, Claude.ai, and the API. | HIGH |
-| Claude Code Subagents | Built-in (current) | Isolated execution contexts for research/formatting primitives | `context: fork` runs skills in isolated contexts with their own token budgets. Essential for composability — each primitive gets clean context. | HIGH |
-| WebSearch (built-in tool) | web_search_20260209 | Real-time topic research | Claude's native web search with dynamic filtering (Opus 4.6 / Sonnet 4.6). No external API needed. Returns structured results Claude can process inline. | HIGH |
-| WebFetch (built-in tool) | Current | Fetch and process specific URLs | Fetches URL content, converts HTML to markdown, processes with a fast model. Used when skill receives specific article URLs to summarize. | HIGH |
-| Markdown | N/A | Output format | TLDR briefings are text-first. Markdown is the natural output format — renders everywhere, easy to edit, no dependencies. | HIGH |
-
-### Supporting Primitives (Composable Sub-Skills)
-
-| Primitive | Implementation | Purpose | When to Use |
-|-----------|---------------|---------|-------------|
-| Research primitive | `skills/research/SKILL.md` | Topic discovery via WebSearch | First phase of every briefing — discovers recent developments on the given topic |
-| Summarize primitive | `skills/summarize/SKILL.md` | TLDR-style item summarization | Converts raw research into TLDR-formatted items (headline, summary, bullets, TLDR line) |
-| Format primitive | `skills/format/SKILL.md` | Final briefing assembly | Assembles individual items into a complete briefing with sections, categories, and consistent styling |
-
-### Development Tools
-
-| Tool | Purpose | Notes |
-|------|---------|-------|
-| Claude Code CLI | Development and testing environment | Invoke skills with `/skill-name`, test with real topics, iterate on prompts |
-| Git | Version control | Standard. The `.claude/skills/` directory is committed to the repo |
-| `$ARGUMENTS` substitution | Dynamic input to skills | Built-in string substitution — `$ARGUMENTS`, `$0`, `$1` etc. for topic, audience, URL args |
-| `!`command`` injection | Dynamic context injection | Shell commands run before skill content is sent to Claude. Useful for injecting date, git info, etc. |
+This is the correct outcome for a portfolio piece demonstrating composable skill design. Adding external dependencies would undermine the thesis that Claude's native capabilities are sufficient for powerful workflows.
 
 ---
 
-## Architecture Decision: Flat Skills vs. Subagent Composition
+## Recommended Stack Additions
 
-### Recommended: Flat skills with `context: fork` for research
+### New Files (Documentation)
 
-**Rationale:** The briefing workflow has three sequential phases (research, summarize, format) where each benefits from clean context. The research phase especially benefits from `context: fork` because web search results are verbose and would pollute the main conversation.
+| File | Purpose | Why Needed |
+|------|---------|------------|
+| `DESIGN.md` | Architectural rationale and composability philosophy | Separates "how to use" (README) from "why it's built this way" (DESIGN.md). Gives evaluators depth without cluttering the entry point. Follows ADR best practices -- decisions with context, alternatives considered, and consequences. |
 
-```
-Main SKILL.md (orchestrator)
-  ├── Research phase: context: fork, agent: Explore (or general-purpose)
-  │   └── Uses WebSearch to find 8-12 recent developments
-  ├── Summarize phase: inline (needs research results in context)
-  │   └── Converts each finding into TLDR-style item
-  └── Format phase: inline (needs summaries in context)
-      └── Assembles final briefing from items
-```
+### Modified Files (Prompt Architecture)
 
-**Why not all subagents:** Subagents return summaries, not full context. The summarize and format phases need the raw content from earlier phases. Only research benefits from isolation.
+| File | Change | Purpose |
+|------|--------|---------|
+| `skills/research.md` | Enhanced multi-query strategy, stronger dedup instructions | Multi-query improves recall; dedup prevents same-story duplicates from different outlets |
+| `skills/summarize.md` | No changes needed for v1.1 | Already has input/output contracts and voice calibration |
+| `skills/format.md` | No changes needed for v1.1 | Already has input/output contract and rendering logic |
+| `SKILL.md` | Add cross-domain reuse commentary, reference DESIGN.md | Makes composability explicit without changing the pipeline |
+| `README.md` | Link to DESIGN.md, add cross-domain examples section | Hiring manager sees composability immediately |
 
-**Confidence:** HIGH — This maps directly to the documented `context: fork` pattern and the Explore agent's read-only research design.
+### No New Tools Required
 
----
-
-## Installation
-
-```bash
-# No packages to install. This is a SKILL.md project.
-
-# Project structure setup:
-mkdir -p .claude/skills/newsletter-briefing
-mkdir -p .claude/skills/newsletter-briefing/examples
-mkdir -p skills/research
-mkdir -p skills/summarize
-mkdir -p skills/format
-```
-
-The main skill lives at `.claude/skills/newsletter-briefing/SKILL.md` for project-level availability, or `~/.claude/skills/newsletter-briefing/SKILL.md` for personal use across projects.
-
-Sub-primitives can live alongside as separate skills in `.claude/skills/` or be referenced as supporting files within the main skill directory.
+| Capability Needed | Existing Tool | Why Sufficient |
+|-------------------|---------------|----------------|
+| Multi-query search | WebSearch (built-in) | Already supports multiple calls. v1.1 just adds more query variations in the prompt instructions. |
+| Story deduplication | Claude's reasoning (inline) | LLM-native semantic comparison. Prompt instructions guide Claude to group by underlying event, not by URL. No vector DB or embedding model needed at this scale (5-12 items). |
+| Data contract documentation | Markdown tables | Already partially in place. v1.1 formalizes with explicit field types, required/optional markers, and cross-references between primitives. |
+| Cross-domain reuse demos | Prose + examples in DESIGN.md | Narrative examples showing how each primitive applies outside newsletters. No code needed. |
 
 ---
 
-## Alternatives Considered
+## Feature-Specific Stack Decisions
 
-| Recommended | Alternative | When to Use Alternative |
-|-------------|-------------|-------------------------|
-| Built-in WebSearch | External search API (SerpAPI, Brave, Tavily) via MCP | If deploying outside Claude Code where WebSearch isn't available. For this demo, WebSearch is native and zero-config. |
-| Flat SKILL.md primitives | Python/Node scripts for research | If you need deterministic processing (e.g., RSS parsing, API calls to specific sources). For this demo, Claude's native capabilities are the point. |
-| `context: fork` subagent | Full custom subagent in `.claude/agents/` | If research needs persistent memory across sessions or specific MCP server access. Overkill for a single-session briefing workflow. |
-| Markdown output | HTML/PDF generation | If the output needs to be directly publishable. Markdown is the right choice for an editable draft that feeds into an editorial pipeline. |
-| Single monolithic SKILL.md | Composable primitives | Never for this project. Composability is explicitly what the job posting demands and what the demo needs to prove. |
+### 1. Data Contracts
 
-## What NOT to Use
+**Approach:** Formalized markdown tables in each primitive file.
 
-| Avoid | Why | Use Instead |
-|-------|-----|-------------|
-| External dependencies (npm, pip packages) | This is a SKILL.md project, not an application. Adding runtime dependencies defeats the purpose and reduces portability. | Claude's built-in tools (WebSearch, WebFetch, Read, Write) |
-| LangChain / LlamaIndex / agent frameworks | Unnecessary abstraction layer. Claude Code IS the agent framework. Wrapping it in another framework adds complexity and obscures the skill architecture. | Native Claude Code skills and subagents |
-| Custom MCP servers | Overengineered for a portfolio demo. MCP servers are for production integrations (HubSpot, Slack, Sponsy). The demo should show you understand the interface without building one. | Document MCP integration points in the architecture, but use built-in tools for the demo |
-| `disable-model-invocation: true` on sub-primitives | The research/summarize/format primitives should be auto-discoverable by Claude for maximum composability. Locking them to manual invocation defeats the composable design. | Default invocation (both user and model can invoke) |
-| Deeply nested file references | Claude may partially read files referenced from other referenced files (documented limitation). Keep references one level deep from SKILL.md. | Flat reference structure: SKILL.md -> reference files directly |
-| Windows-style paths in skills | Documented anti-pattern. Breaks on Unix systems. | Forward slashes only: `skills/research/SKILL.md` not `skills\research\SKILL.md` |
+The existing primitives already have input/output contract sections with markdown tables. v1.1 tightens these by:
+- Adding explicit `required` vs `optional` markers on every field
+- Adding `type` constraints (string, list of strings, ISO date string)
+- Cross-referencing: research.md output contract states "consumed by summarize.md input contract"
+- Adding a "Contract Violations" section: what happens when a field is missing or malformed
+
+**Why not JSON Schema or formal type systems:** This is prompt architecture, not software. Claude reads markdown, not JSON Schema. Formal schemas would be dead weight -- impressive-looking but non-functional in a SKILL.md context. Markdown tables are what Claude actually parses and follows.
+
+**Confidence:** HIGH -- existing contract tables already work. This is an incremental improvement.
+
+### 2. Cross-Domain Reuse Demonstrations
+
+**Approach:** Narrative examples in DESIGN.md, not runnable code.
+
+Each primitive gets 2-3 concrete scenarios showing reuse outside newsletters:
+- **Research primitive:** competitive analysis, due diligence briefing, technology landscape scan
+- **Summarize primitive:** meeting notes digestion, support ticket summarization, changelog summarization
+- **Format primitive:** weekly report assembly, multi-source briefing compilation
+
+**Why narrative, not separate skills:** Building 6-9 additional skill files would dilute quality and bloat the repo. The portfolio value is in demonstrating that the builder *thinks* in composable terms -- showing the reuse *potential* with concrete scenarios is more convincing than half-built alternative skills.
+
+**Confidence:** HIGH -- this is a documentation/communication task, not a technical one.
+
+### 3. Story Deduplication Enhancement
+
+**Approach:** Enhanced prompt instructions in research.md Step 5.
+
+The current research.md already has a dedup step (Step 5: "Group items by the underlying event or announcement they cover"). v1.1 strengthens this with:
+
+- **Semantic grouping criteria:** Same company + same action = same story (even if headlines differ). Same technology + same release = same story. Same funding round from different outlets = same story.
+- **Signal words for overlap detection:** When two items share 2+ of: same company name, same product name, same dollar amount, same date -- they are likely the same story.
+- **Preference cascade:** Primary source > most complete > most recent (already exists, but v1.1 makes the criteria more explicit and actionable).
+
+**Why not embeddings or vector similarity:** At the scale of 8-12 candidate items, Claude's native reasoning is more than sufficient for semantic dedup. Embedding-based approaches (MinHash, cosine similarity) are designed for thousands-to-millions of items. They would add complexity without benefit at this scale and would require external tools that break the SKILL.md portability.
+
+**Confidence:** HIGH -- prompt-based dedup at small scale is a well-understood pattern. The current instructions already work; v1.1 makes them more explicit.
+
+### 4. Multi-Query Search Strategy
+
+**Approach:** Expand from 3 queries to 5 query variations in research.md Step 1.
+
+Current queries (3):
+1. Broad recent coverage: `"{topic} latest news {month} {year}"`
+2. Audience-targeted: `"{topic} for {audience} {year}"`
+3. Event/launch focused: `"{topic} announced released launched {year}"`
+
+v1.1 additions (2 more):
+4. **Technical depth angle:** `"{topic} technical deep dive analysis {year}"` -- catches technical blog posts and analyses that news queries miss
+5. **Community/reaction angle:** `"{topic} developer reaction community discussion {year}"` -- catches HN discussions, Reddit threads, dev.to posts with practitioner perspectives
+
+**Why 5 queries, not more:** Each WebSearch call consumes time and tokens. The research primitive targets 5-8 final items from 8-12 candidates. 5 queries with ~10 results each gives ~50 raw candidates -- more than enough for dedup and filtering to produce 8-12 quality candidates. Diminishing returns set in quickly beyond 5 queries.
+
+**Why these specific angles:** Multi-query retrieval research (RAG-Fusion pattern, MQRF-RAG framework) shows that query diversity -- not query volume -- drives recall improvement. The 5 queries cover: news (broad), audience relevance (targeted), announcements (event), depth (technical), and sentiment (community). These are orthogonal angles that maximize coverage.
+
+**Confidence:** HIGH -- the existing 3-query pattern works. Adding 2 more orthogonal angles is a low-risk improvement.
+
+### 5. DESIGN.md
+
+**Approach:** Single document combining architectural rationale with lightweight ADRs.
+
+Structure:
+- **Philosophy section:** Why composable primitives, why this decomposition, why markdown-native
+- **Architecture decisions (ADR-style):** 4-5 key decisions with Context, Decision, Consequences format (simplified MADR)
+- **Cross-domain reuse section:** Concrete scenarios per primitive (see item 2 above)
+- **TLDR hiring connection:** Explicit mapping from design choices to job posting requirements
+
+**Why not separate ADR files:** A portfolio piece needs to be scannable. One DESIGN.md that a hiring manager can read top-to-bottom is more effective than a `docs/decisions/` directory with 5 separate files. The ADR format (Context/Decision/Consequences) is still used internally, just housed in one document.
+
+**Template:** Simplified MADR (Markdown Architectural Decision Records) format for the decision sections. Full MADR is overkill -- the Status/Deciders/Consulted fields don't apply to a solo portfolio project. Keep: Context, Decision, Rationale, Consequences.
+
+**Confidence:** HIGH -- DESIGN.md is pure documentation. The MADR format is well-established.
 
 ---
 
-## Stack Patterns by Variant
+## What NOT to Add
 
-**If building for Claude Code (this demo):**
-- Use SKILL.md with YAML frontmatter
-- Use built-in WebSearch and WebFetch
-- Use `context: fork` for research isolation
-- Output as markdown files
+| Temptation | Why Resist | What to Do Instead |
+|------------|-----------|-------------------|
+| JSON Schema for data contracts | Non-functional in SKILL.md context. Claude reads markdown, not JSON Schema. Would look overengineered. | Tighten existing markdown tables with types and required/optional markers |
+| Vector embeddings for dedup | Massively overengineered for 8-12 items. Requires external tools. Breaks portability. | Enhance prompt instructions with explicit semantic grouping criteria |
+| Separate skill files for each reuse demo | Dilutes quality, bloats repo, most would be untested stubs | Narrative examples in DESIGN.md showing reuse potential |
+| Formal API documentation (OpenAPI/Swagger) | This is not an API. It is a prompt architecture. Formal API docs would confuse the evaluation. | Clear markdown contract tables in each primitive file |
+| Testing framework | No runtime to test. Skills are evaluated by running them, not by unit tests. | Example output in `examples/` serves as the "test suite" |
+| Mermaid diagrams or architecture images | Adds rendering dependencies. Not all markdown viewers support Mermaid. ASCII or prose descriptions are universally readable. | Text-based architecture descriptions in DESIGN.md |
+| MCP server integration code | Out of scope for demo. Job posting wants to see that you *understand* the interface, not that you built a toy integration. | Document MCP integration points in DESIGN.md as "production extension" |
 
-**If building for Claude.ai (future extension):**
-- Same SKILL.md format works directly (cross-platform per Agent Skills spec)
-- WebSearch available on all plans
-- No subagent support — skill runs inline only
+---
 
-**If building for Claude API (production integration):**
-- Same SKILL.md format via Skills API
-- Use `web_search_20260209` tool type in API requests
-- Could add MCP servers for HubSpot/Slack/Google Drive integration
-- Would need to handle tool orchestration in application code
+## Stack Patterns by Feature
 
-**If adding real-time data sources later:**
-- Add MCP servers for RSS feeds, Twitter/X API, Hacker News API
-- Reference with fully qualified tool names: `ServerName:tool_name`
-- Define inline in subagent `mcpServers` field to scope to research phase only
+**For data contracts:**
+- Use markdown tables with columns: Field, Type, Required, Description
+- Add cross-references between producer and consumer primitives
+- Add "Contract Violations" guidance (what Claude should do when data is incomplete)
+
+**For cross-domain reuse:**
+- Use narrative scenarios, not runnable code
+- 2-3 concrete scenarios per primitive, each with: domain, input example, output sketch
+- Place in DESIGN.md under a dedicated "Reuse Potential" section
+
+**For deduplication:**
+- Enhance existing Step 5 in research.md with explicit semantic matching criteria
+- Add signal-word heuristics (shared company + shared action = same story)
+- Keep the preference cascade (primary source > completeness > recency)
+
+**For multi-query search:**
+- Add 2 new query templates to Step 1 in research.md
+- Query angles should be orthogonal (news, audience, events, technical, community)
+- Cap at 5 queries to balance recall with token/time cost
+
+**For DESIGN.md:**
+- Simplified MADR format for architectural decisions
+- Philosophy section first, then decisions, then reuse, then hiring connection
+- Keep under 300 lines -- scannable is more important than exhaustive
 
 ---
 
 ## Version Compatibility
 
-| Component | Compatible With | Notes |
+No changes from v1.0. All v1.1 features use the same Claude Code capabilities:
+
+| Component | Required Version | Notes |
 |-----------|-----------------|-------|
-| SKILL.md format | Claude Code 2.1+ | Agent Skills 2.0 with `context: fork`, `agent` field, dynamic injection |
-| WebSearch tool | Claude Opus 4.6, Sonnet 4.6 | Dynamic filtering requires these model versions. Older models get basic search. |
-| `context: fork` | Claude Code 2.1+ | Earlier versions don't support subagent execution from skills |
-| `$ARGUMENTS` substitution | Claude Code 2.0+ | Positional args (`$0`, `$1`) available in current version |
-| `!`command`` injection | Claude Code 2.1+ | Shell preprocessing before skill content is sent to Claude |
-| Progressive disclosure | All versions | File references from SKILL.md work in all Claude Code versions |
-
----
-
-## SKILL.md Constraints to Respect
-
-| Constraint | Value | Source |
-|------------|-------|--------|
-| SKILL.md body | Under 500 lines | Official best practices — split into supporting files if exceeded |
-| `name` field | Max 64 chars, lowercase + hyphens only | Frontmatter validation rules |
-| `description` field | Max 1024 chars, no XML tags | Frontmatter validation rules |
-| Skill description budget | 2% of context window (~16K chars fallback) | All skill descriptions loaded into context at startup |
-| File reference depth | 1 level from SKILL.md | Deeper nesting causes partial reads |
-| Reserved words in name | No "anthropic" or "claude" | Frontmatter validation rules |
+| Claude Code SKILL.md | Agent Skills 2.0+ | No new frontmatter fields needed |
+| WebSearch | web_search_20260209 | Same tool, more calls (5 vs 3 per invocation) |
+| WebFetch | Current | No changes |
+| Read/Write | Current | No changes |
 
 ---
 
 ## Sources
 
-- [Claude Code Skills Documentation](https://code.claude.com/docs/en/skills) — Complete SKILL.md format, frontmatter reference, advanced patterns (HIGH confidence)
-- [Skill Authoring Best Practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) — Progressive disclosure, conciseness, anti-patterns, evaluation (HIGH confidence)
-- [Claude Code Subagents Documentation](https://code.claude.com/docs/en/sub-agents) — Subagent creation, `context: fork`, built-in agents, tool restrictions (HIGH confidence)
-- [Anthropic Skills Repository](https://github.com/anthropics/skills) — Official skill examples and patterns (HIGH confidence)
-- [Claude Web Search Tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) — WebSearch tool capabilities and version (MEDIUM confidence — version from search results)
-- [Claude Agent Skills Deep Dive](https://leehanchung.github.io/blogs/2025/10/26/claude-skills-deep-dive/) — Architecture analysis, prompt expansion model (MEDIUM confidence — community source)
+- [Skill Authoring Best Practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) -- progressive disclosure, conciseness guidance (HIGH confidence)
+- [MADR - Markdown Architectural Decision Records](https://adr.github.io/madr/) -- ADR format for DESIGN.md structure (HIGH confidence)
+- [ADR Best Practices - TechTarget](https://www.techtarget.com/searchapparchitecture/tip/4-best-practices-for-creating-architecture-decision-records) -- decision documentation patterns (MEDIUM confidence)
+- [Duplicate Detection with GenAI - Medium](https://medium.com/data-science/duplicate-detection-with-genai-ba2b4f7845e7) -- LLM-based dedup patterns, confirms prompt-based approach viable (MEDIUM confidence)
+- [RAG Multi-Query Rewrite Strategy - ACM](https://dl.acm.org/doi/10.1145/3728199.3728221) -- multi-query rewriting improves retrieval diversity and recall (MEDIUM confidence)
+- [Reusable AI Agent Skills - DEV Community](https://dev.to/dmgjdagooc/the-rise-of-reusable-ai-agent-skills-how-skillssh-and-anthropic-are-changing-the-way-we-build-242d) -- cross-domain skill reuse patterns in 2026 ecosystem (MEDIUM confidence)
+- [Composable Skills: Fabric-Claude Bridge - Medium](https://medium.com/@spitoglou/from-pattern-library-to-composable-skills-building-an-intelligent-fabric-claude-bridge-ffd4a52f7e04) -- consolidating patterns into composite skills (LOW confidence -- single community source)
 
 ---
-*Stack research for: Claude Code SKILL.md Newsletter Briefing Automation*
+*Stack research for: TLDR Newsletter Briefing Skill v1.1 enhancements*
 *Researched: 2026-03-13*
