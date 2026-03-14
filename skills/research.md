@@ -49,11 +49,13 @@ Follow these steps in order. Derive `current_month` and `current_year` from toda
 
 ### Step 1: Construct Search Queries
 
-Build 3 targeted search queries from the provided `topic` and `audience` parameters:
+Build 5 targeted search queries from the provided `topic` and `audience` parameters:
 
 1. **Broad recent coverage:** `"{topic} latest news {current_month} {current_year}"`
 2. **Audience-targeted angle:** `"{topic} for {audience} {current_year}"`
 3. **Event and launch focused:** `"{topic} announced released launched {current_year}"`
+4. **Primary-source angle:** `"{topic} official blog announcement press release {current_year}"`
+5. **Analysis and implications:** `"{topic} analysis implications {audience} {current_year}"`
 
 Run each query using the WebSearch tool. Do NOT use `allowed_domains` or `blocked_domains` unless the user specified domain restrictions in the input.
 
@@ -105,7 +107,7 @@ Do NOT WebFetch search result URLs at this stage. Search snippets contain enough
 
 URL-ingested items (from Step 2) already have fully populated fields from WebFetch extraction. This step applies only to search-discovered candidates that need field population from snippets.
 
-For each triaged candidate (target 8-12 candidates at this stage), populate the Output Template fields:
+For each triaged candidate (target 10-15 candidates at this stage), populate the Output Template fields:
 
 - **title:** Rewrite the search result title into a clear, descriptive headline. Be informative, not clickbait. Example: "OpenAI Releases GPT-5 with Native Tool Use" rather than "This Changes Everything."
 - **source_url:** The original URL from the search result.
@@ -123,13 +125,32 @@ Use the fetched data to fill in missing fields. If WebFetch fails or returns ins
 
 URL-ingested items and search-discovered items are in the same candidate pool. Apply deduplication across both -- a user-provided URL may cover the same story as a search result. Prefer the user-provided URL version when stories overlap, since the user explicitly requested it.
 
-Group items by the underlying event or announcement they cover. Different outlets reporting the same story are duplicates -- group by story, not by URL.
+#### 5a: Group by Same Announcement
 
-For each group of duplicates, keep the single best item based on this priority:
+Group items that cover the same underlying event or announcement. Two items are the same story if ANY of these are true:
 
-1. **Primary source** -- official blog posts, press releases, or the announcing organization's own page
-2. **Completeness** -- the item with the most populated key facts
-3. **Recency** -- the most recently published version
+- They reference the same product launch, funding round, acquisition, or research paper
+- They quote or link to the same primary source (blog post, press release, official statement)
+- Removing outlet-specific framing, the core facts (who, what, when) are identical
+
+Items that share a company or topic but cover different announcements are NOT duplicates. Example: "Meta releases new chip" and "Meta Q4 earnings" are separate stories.
+
+#### 5b: Pick the Best Item per Group
+
+For each group of duplicates, select the single best item using these criteria in priority order:
+
+1. **User-provided URL wins.** If the user explicitly provided a URL that covers this story, keep that version regardless of other signals.
+2. **Source authority.** Prefer items in this order:
+   - Official source (the organization's own blog, GitHub release page, press release)
+   - Primary reporting (outlet that broke the story or has original interviews)
+   - Aggregator coverage (outlets summarizing other outlets' reporting)
+3. **Completeness.** Among items at the same authority level, prefer the item with:
+   - More populated key_facts (count of specific, concrete facts)
+   - A known publication date (over "unknown")
+   - A complete summary (2-3 sentences over 1 sentence)
+4. **Recency.** If still tied, prefer the most recently published version.
+
+#### 5c: Score for Audience Relevance
 
 After deduplication, score remaining items for audience relevance. For each item, ask: would a `{audience}` professional find this directly relevant to their work or interests? Items that are tangential to the audience's daily concerns should be dropped.
 
