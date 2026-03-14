@@ -1,2 +1,5 @@
 # Runtime-generated briefings (examples/ is committed separately)
 output/*.md
+
+# Build artifacts
+dist/
