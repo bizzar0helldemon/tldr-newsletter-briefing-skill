@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A Claude Code SKILL.md that automates the research and drafting phase of a TLDR-style tech newsletter briefing. A user provides a topic and target audience (and optionally URLs to specific articles), and the skill produces a ready-to-edit markdown briefing with 5-8 items in TLDR's signature format. Built as a portfolio piece for TLDR's Senior Applied AI role, demonstrating composable systems thinking, domain understanding, and production-quality skill architecture. Features formalized data contracts, cross-domain reusability, and architectural documentation connecting design decisions to TLDR's hiring needs.
+A composable newsletter briefing system that works across Claude Code (CLI) and Claude Desktop (non-technical users). A user provides a topic and target audience (and optionally URLs to specific articles), and the system produces a ready-to-edit markdown briefing with 5-8 items in TLDR's signature format. The same primitives (research, summarize, format) power both surfaces — proving that composable architecture isn't just a design principle but a shipping reality. Built as a portfolio piece for TLDR's Senior Applied AI role.
 
 ## Core Value
 
@@ -27,14 +27,24 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 - ✓ DESIGN.md documenting 5 architectural decisions in ADR format with cross-boundary contract view — v1.1
 - ✓ DESIGN.md connects design choices to TLDR's hiring needs via 4-row evidence table — v1.1
 
-### Active
+## Current Milestone: v2.0 Claude Desktop Adaptation
 
-(None — project complete as portfolio submission)
+**Goal:** Port the newsletter briefing skill to Claude Desktop so non-technical TLDR teammates can genuinely use it — same primitives, new surface.
+
+**Target features:**
+- Ready-to-use Claude Desktop project folder (download/clone and open)
+- First-run guided onboarding experience for new users
+- Simple "type topic, get briefing" flow after onboarding
+- Both CLI-compatible and Desktop-optimized output formats
+- Setup documentation explaining how it works
+- Primitives adapted as Desktop project knowledge files
+
+### Active
 
 ### Out of Scope
 
 - Backend server or API — this is a Claude Code skill, not a web app
-- UI/frontend — output is markdown, invoked from Claude Code CLI
+- Custom UI/frontend — output is markdown, invoked from Claude Code CLI or Claude Desktop
 - External API integrations (HubSpot, Sponsy, etc.) — designed for but not implemented in demo
 - Automated publishing — output is a draft for human editing
 - Multi-newsletter generation — one topic per invocation
@@ -47,11 +57,11 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 - **Prior experience:** Builder has previously created a voice-capture workflow for manuscript editing (Bravesmith project), demonstrating transferable skill in matching and generating with a specific voice.
 - **Job posting emphasis:** Modular Claude Skills, composable primitives, non-technical user enablement, clean abstractions, and documentation. The role connects AI to core systems and creates reusable building blocks.
 - **Success criteria from job posting:** Skills library that ships, non-technical users building things, autonomous agents in production, reproducible development environment.
-- **Current state:** Shipped v1.1 with 1,278 LOC markdown. Tech stack: Claude Code SKILL.md + composable primitives. 2 example outputs (AI agents, developer tools). Full documentation chain (README → DESIGN.md → skills/*.md).
+- **Current state:** Shipped v1.1 with 1,278 LOC markdown. Tech stack: Claude Code SKILL.md + composable primitives. 2 example outputs (AI agents, developer tools). Full documentation chain (README → DESIGN.md → skills/*.md). v2.0 targets Claude Desktop as second delivery surface for non-technical users.
 
 ## Constraints
 
-- **Deliverable format:** Claude Code SKILL.md + composable sub-skills — not a traditional application
+- **Deliverable format:** Claude Code SKILL.md + Claude Desktop project + composable sub-skills — dual-surface delivery
 - **Portability:** Use Claude's native capabilities (web search, structured output) over external dependencies
 - **Quality bar:** Production-quality — no placeholders, TODOs, or rough edges. Every file should be polished enough for a hiring manager to read.
 - **Scope:** Single skill with clear composable architecture, not a full skills library
@@ -70,4 +80,7 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 | 4-phase v1.1 structure (contracts → research → demo → DESIGN.md) | Each phase builds on prior: contracts enable traceability, research enables demo, demo enables DESIGN.md evidence | ✓ Good — linear dependency chain executed cleanly |
 
 ---
-*Last updated: 2026-03-14 after v1.1 milestone*
+| Claude Desktop as second surface | Non-technical users are the #1 hiring signal; Desktop is their natural interface | — Pending |
+
+---
+*Last updated: 2026-03-14 after v2.0 milestone start*

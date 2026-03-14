@@ -5,16 +5,14 @@
 See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Core value:** Demonstrate composable systems thinking -- small, reusable primitives that combine into powerful capabilities
-**Current focus:** v1.1 milestone complete. Project shipped as portfolio submission.
+**Current focus:** v2.0 Claude Desktop Adaptation
 
 ## Current Position
 
-Phase: 9 of 9 (all complete)
-Plan: All plans complete
-Status: v1.1 shipped
-Last activity: 2026-03-14 -- v1.1 milestone complete
-
-Progress: [██████████] 100% (13 plans complete across 9 phases, 2 milestones)
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-03-14 — Milestone v2.0 started
 
 ## Milestones
 
