@@ -130,7 +130,7 @@ Phases execute in numeric order: 6 → 7 → 8 → 9
 | 3. Summarize Primitive | v1.0 | 1/1 | Complete | 2026-03-13 |
 | 4. Format and Orchestrate | v1.0 | 2/2 | Complete | 2026-03-13 |
 | 5. Documentation and Polish | v1.0 | 2/2 | Complete | 2026-03-13 |
-| 6. Contracts and Invariants | v1.1 | 0/1 | Not started | - |
+| 6. Contracts and Invariants | v1.1 | 1/1 | Complete | 2026-03-13 |
 | 7. Research Enhancement | v1.1 | 0/TBD | Not started | - |
 | 8. Cross-Domain Validation | v1.1 | 0/TBD | Not started | - |
 | 9. DESIGN.md Capstone | v1.1 | 0/TBD | Not started | - |
