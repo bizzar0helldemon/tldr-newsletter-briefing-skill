@@ -88,7 +88,7 @@ Add all successfully ingested URL items to the candidate pool alongside search-d
 
 ### Step 3: Triage Search Results
 
-From all search results across the 3 queries, collect candidate items. For each candidate, extract:
+From all search results across the 5 queries, collect candidate items. For each candidate, extract:
 
 - **Title** from the search result title
 - **Source URL** from the search result link
