@@ -73,10 +73,10 @@ Plans:
   1. Each primitive documents its input and output types with named shapes (ResearchItem, TLDRItem) including required/optional field markers
   2. A reader can trace any field from research output through summarize to format output using the documented contracts alone
   3. Producer/consumer relationships are stated per primitive without creating coupling (each contract stands alone)
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 06-01: TBD
+- [ ] 06-01-PLAN.md -- Formalize named types, required/optional markers, and producer/consumer declarations across all three primitives
 
 #### Phase 7: Research Enhancement
 **Goal**: The research primitive produces broader, less redundant results -- more angles searched, duplicate stories consolidated before they reach summarization
@@ -130,7 +130,7 @@ Phases execute in numeric order: 6 → 7 → 8 → 9
 | 3. Summarize Primitive | v1.0 | 1/1 | Complete | 2026-03-13 |
 | 4. Format and Orchestrate | v1.0 | 2/2 | Complete | 2026-03-13 |
 | 5. Documentation and Polish | v1.0 | 2/2 | Complete | 2026-03-13 |
-| 6. Contracts and Invariants | v1.1 | 0/TBD | Not started | - |
+| 6. Contracts and Invariants | v1.1 | 0/1 | Not started | - |
 | 7. Research Enhancement | v1.1 | 0/TBD | Not started | - |
 | 8. Cross-Domain Validation | v1.1 | 0/TBD | Not started | - |
 | 9. DESIGN.md Capstone | v1.1 | 0/TBD | Not started | - |
