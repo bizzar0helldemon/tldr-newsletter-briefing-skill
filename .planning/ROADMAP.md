@@ -76,7 +76,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 06-01-PLAN.md -- Formalize named types, required/optional markers, and producer/consumer declarations across all three primitives
+- [x] 06-01-PLAN.md -- Formalize named types, required/optional markers, and producer/consumer declarations across all three primitives
 
 #### Phase 7: Research Enhancement
 **Goal**: The research primitive produces broader, less redundant results -- more angles searched, duplicate stories consolidated before they reach summarization
