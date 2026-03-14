@@ -40,6 +40,8 @@ Topic + Audience --> [ Research ] --> [ Summarize ] --> [ Format ] --> Briefing
 | **Summarize** | Any structured data | TLDR-style entries with headline, summary, bullets | Meeting notes, report digests, Slack thread summaries |
 | **Format** | Categorized entries | Clean markdown document with sections and metadata | Any categorized content: changelogs, team updates, digests |
 
+For architectural decisions and design rationale, see [DESIGN.md](DESIGN.md).
+
 Each primitive lives in `skills/` with its own input/output contract. A shared
 [voice guide](skills/voice.md) keeps tone consistent across any composition.
 
@@ -79,7 +81,7 @@ Small pieces that combine into capabilities the builder didn't anticipate.
 ## About
 
 **Stephen Harrow** -- AI Integrationist. Builds Claude Skills, composable AI
-workflows, and full-stack applications daily.
+workflows, and full-stack applications. Works with Claude Code daily
 
 - GitHub: [bizzar0helldemon](https://github.com/bizzar0helldemon)
 - LinkedIn: [steve-harrow](https://www.linkedin.com/in/steve-harrow-324088383/)
