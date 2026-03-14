@@ -12,20 +12,23 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 
 ### Validated
 
-(None yet — ship to validate)
+- Composable skill architecture with genuinely reusable primitives (research, summarize, format) — v1.0
+- Web search-based topic research for recent developments — v1.0
+- User-provided URL/article ingestion as alternative or supplement to web search — v1.0
+- TLDR-authentic voice and format (headline, summary, bullets, TLDR line) — v1.0
+- 5-8 briefing items per output in structured markdown — v1.0
+- Non-technical user invocation (simple topic + audience input) — v1.0
+- Clean README as hiring manager entry point — v1.0
+- Example output demonstrating real value on a real topic — v1.0
 
 ### Active
 
-- [ ] Composable skill architecture with genuinely reusable primitives (research, summarize, format)
-- [ ] Web search-based topic research for recent developments
-- [ ] User-provided URL/article ingestion as alternative or supplement to web search
-- [ ] TLDR-authentic voice and format (headline, summary, bullets, TLDR line)
-- [ ] 5-8 briefing items per output in structured markdown
-- [ ] Non-technical user invocation (simple topic + audience input)
-- [ ] Clean README as hiring manager entry point
+- [ ] Structured data contracts documented between primitives (input/output specs)
+- [ ] Cross-domain reusability explicitly demonstrated (examples of other workflows each primitive could power)
+- [ ] Deduplication of overlapping stories about the same event
+- [ ] Multi-query search strategy (search from multiple angles per topic)
 - [ ] DESIGN.md documenting architectural rationale and composability philosophy
-- [ ] Example output demonstrating real value on a real topic
-- [ ] Primitives visibly applicable beyond newsletters (competitive analysis, meeting notes, Slack digests)
+- [ ] Explicit connection between design choices and TLDR's hiring needs
 
 ### Out of Scope
 
@@ -59,5 +62,16 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 | Support both web search and user-provided URLs | Makes research primitive more flexible and demonstrates thoughtful interface design | — Pending |
 | TLDR voice matching without referencing Bravesmith | Voice capture is a transferable skill, but the demo should stand alone | — Pending |
 
+## Current Milestone: v1.1 Architecture Depth and Documentation
+
+**Goal:** Deepen the portfolio piece with explicit data contracts, cross-domain reuse demonstrations, research enhancements, and a DESIGN.md that connects architectural decisions to TLDR's hiring needs.
+
+**Target features:**
+- Structured data contracts between primitives
+- Cross-domain reusability demonstrations
+- Story deduplication and multi-query search
+- DESIGN.md with architectural rationale
+- Explicit TLDR hiring connection
+
 ---
-*Last updated: 2026-03-13 after initialization*
+*Last updated: 2026-03-13 after v1.1 milestone start*
