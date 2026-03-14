@@ -5,19 +5,22 @@
 See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Core value:** Demonstrate composable systems thinking -- small, reusable primitives that combine into powerful capabilities
-**Current focus:** v2.0 Claude Desktop Adaptation
+**Current focus:** Phase 10 — Desktop Validation
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-03-14 — Milestone v2.0 started
+Phase: 10 of 13 (Desktop Validation)
+Plan: 0 of 1 in current phase
+Status: Ready to plan
+Last activity: 2026-03-14 — v2.0 roadmap created
+
+Progress: [█████████████░░░░░░░] 69% (13/17 plans across all milestones)
 
 ## Milestones
 
 - ✅ v1.0 Core Skill — shipped 2026-03-13 (phases 1-5, 9 plans)
 - ✅ v1.1 Architecture Depth and Documentation — shipped 2026-03-14 (phases 6-9, 4 plans)
+- 🚧 v2.0 Claude Desktop Adaptation — in progress (phases 10-13, 4 plans)
 
 ## Performance Metrics
 
@@ -45,6 +48,7 @@ Last activity: 2026-03-14 — Milestone v2.0 started
 ### Decisions
 
 Full decision log in PROJECT.md Key Decisions table.
+Recent: Claude Desktop as second surface (non-technical users are #1 hiring signal).
 
 ### Pending Todos
 
@@ -52,10 +56,11 @@ None.
 
 ### Blockers/Concerns
 
-None.
+- WebFetch availability in Desktop sandbox is unconfirmed — must validate empirically in Phase 10
+- Web search requires Pro+ plan — silent degradation risk for free-tier users
 
 ## Session Continuity
 
 Last session: 2026-03-14
-Stopped at: v1.1 milestone archived and tagged
-Resume file: .planning/MILESTONES.md
+Stopped at: v2.0 roadmap created, ready to plan Phase 10
+Resume file: None
