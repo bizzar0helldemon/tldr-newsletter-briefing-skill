@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A Claude Code SKILL.md that automates the research and drafting phase of a TLDR-style tech newsletter briefing. A user provides a topic and target audience (and optionally URLs to specific articles), and the skill produces a ready-to-edit markdown briefing with 5-8 items in TLDR's signature format. Built as a portfolio piece for TLDR's Senior Applied AI role, demonstrating composable systems thinking, domain understanding, and production-quality skill architecture.
+A Claude Code SKILL.md that automates the research and drafting phase of a TLDR-style tech newsletter briefing. A user provides a topic and target audience (and optionally URLs to specific articles), and the skill produces a ready-to-edit markdown briefing with 5-8 items in TLDR's signature format. Built as a portfolio piece for TLDR's Senior Applied AI role, demonstrating composable systems thinking, domain understanding, and production-quality skill architecture. Features formalized data contracts, cross-domain reusability, and architectural documentation connecting design decisions to TLDR's hiring needs.
 
 ## Core Value
 
@@ -20,15 +20,16 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 - Non-technical user invocation (simple topic + audience input) — v1.0
 - Clean README as hiring manager entry point — v1.0
 - Example output demonstrating real value on a real topic — v1.0
+- ✓ Structured data contracts with named types (ResearchItem, TLDRItem, BriefingDocument), required/optional markers, and producer/consumer mapping — v1.1
+- ✓ Cross-domain reusability demonstrated with developer tools briefing (unchanged pipeline, 7 items, 4 non-AI categories) — v1.1
+- ✓ Deduplication enhanced with three-signal framework (same-announcement test, source authority, completeness scoring) — v1.1
+- ✓ Multi-query search strategy expanded from 3 to 5 angles (primary-source + analysis/implications) — v1.1
+- ✓ DESIGN.md documenting 5 architectural decisions in ADR format with cross-boundary contract view — v1.1
+- ✓ DESIGN.md connects design choices to TLDR's hiring needs via 4-row evidence table — v1.1
 
 ### Active
 
-- [ ] Structured data contracts documented between primitives (input/output specs)
-- [ ] Cross-domain reusability explicitly demonstrated (examples of other workflows each primitive could power)
-- [ ] Deduplication of overlapping stories about the same event
-- [ ] Multi-query search strategy (search from multiple angles per topic)
-- [ ] DESIGN.md documenting architectural rationale and composability philosophy
-- [ ] Explicit connection between design choices and TLDR's hiring needs
+(None — project complete as portfolio submission)
 
 ### Out of Scope
 
@@ -37,6 +38,7 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 - External API integrations (HubSpot, Sponsy, etc.) — designed for but not implemented in demo
 - Automated publishing — output is a draft for human editing
 - Multi-newsletter generation — one topic per invocation
+- Offline mode — skill relies on live web search for current content
 
 ## Context
 
@@ -45,6 +47,7 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 - **Prior experience:** Builder has previously created a voice-capture workflow for manuscript editing (Bravesmith project), demonstrating transferable skill in matching and generating with a specific voice.
 - **Job posting emphasis:** Modular Claude Skills, composable primitives, non-technical user enablement, clean abstractions, and documentation. The role connects AI to core systems and creates reusable building blocks.
 - **Success criteria from job posting:** Skills library that ships, non-technical users building things, autonomous agents in production, reproducible development environment.
+- **Current state:** Shipped v1.1 with 1,278 LOC markdown. Tech stack: Claude Code SKILL.md + composable primitives. 2 example outputs (AI agents, developer tools). Full documentation chain (README → DESIGN.md → skills/*.md).
 
 ## Constraints
 
@@ -57,21 +60,14 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Separate DESIGN.md from README | README stays clean/scannable for usage; DESIGN.md shows architectural thinking for evaluators who want depth | — Pending |
-| Primitives designed for cross-domain reuse | Proves composable thinking — the #1 priority for this portfolio piece | — Pending |
-| Support both web search and user-provided URLs | Makes research primitive more flexible and demonstrates thoughtful interface design | — Pending |
-| TLDR voice matching without referencing Bravesmith | Voice capture is a transferable skill, but the demo should stand alone | — Pending |
-
-## Current Milestone: v1.1 Architecture Depth and Documentation
-
-**Goal:** Deepen the portfolio piece with explicit data contracts, cross-domain reuse demonstrations, research enhancements, and a DESIGN.md that connects architectural decisions to TLDR's hiring needs.
-
-**Target features:**
-- Structured data contracts between primitives
-- Cross-domain reusability demonstrations
-- Story deduplication and multi-query search
-- DESIGN.md with architectural rationale
-- Explicit TLDR hiring connection
+| Separate DESIGN.md from README | README stays clean/scannable for usage; DESIGN.md shows architectural thinking for evaluators who want depth | ✓ Good — DESIGN.md at 67 lines, README stays focused |
+| Primitives designed for cross-domain reuse | Proves composable thinking — the #1 priority for this portfolio piece | ✓ Good — developer tools briefing proves domain-agnostic pipeline |
+| Support both web search and user-provided URLs | Makes research primitive more flexible and demonstrates thoughtful interface design | ✓ Good — dual input paths documented in contracts |
+| TLDR voice matching without referencing Bravesmith | Voice capture is a transferable skill, but the demo should stand alone | ✓ Good — voice.md stands alone as shared reference |
+| Named type contracts (ResearchItem, TLDRItem, BriefingDocument) | Makes data flow traceable without reading implementation; proves systems thinking | ✓ Good — full traceability chain verified |
+| Three-signal dedup as ordered decision tree | Claude follows sequential rules better than weighted scoring | ✓ Good — structured 5a/5b/5c framework in research.md |
+| ASCII contract view over Mermaid diagrams | Renders in any markdown viewer without tooling; universal compatibility | ✓ Good — works in GitHub, VS Code, plain text |
+| 4-phase v1.1 structure (contracts → research → demo → DESIGN.md) | Each phase builds on prior: contracts enable traceability, research enables demo, demo enables DESIGN.md evidence | ✓ Good — linear dependency chain executed cleanly |
 
 ---
-*Last updated: 2026-03-13 after v1.1 milestone start*
+*Last updated: 2026-03-14 after v1.1 milestone*

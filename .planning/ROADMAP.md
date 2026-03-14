@@ -2,126 +2,33 @@
 
 ## Milestones
 
-- ✅ **v1.0 Core Skill** - Phases 1-5 (shipped 2026-03-13)
-- 🚧 **v1.1 Architecture Depth and Documentation** - Phases 6-9 (in progress)
+- ✅ **v1.0 Core Skill** — Phases 1-5 (shipped 2026-03-13)
+- ✅ **v1.1 Architecture Depth and Documentation** — Phases 6-9 (shipped 2026-03-14)
 
 ## Phases
 
 <details>
-<summary>✅ v1.0 Core Skill (Phases 1-5) - SHIPPED 2026-03-13</summary>
+<summary>✅ v1.0 Core Skill (Phases 1-5) — SHIPPED 2026-03-13</summary>
 
-### Phase 1: Skill Architecture
-**Goal**: The project has a clear composable structure with defined primitive boundaries and data contracts
-**Depends on**: Nothing (first phase)
-**Requirements**: ARCH-01, ARCH-02, ARCH-03
-**Plans**: 2 plans
-
-Plans:
-- [x] 01-01: Project scaffolding and SKILL.md frontmatter
-- [x] 01-02: Primitive file structure and data contracts
-
-### Phase 2: Research Primitive
-**Goal**: Users can trigger topic research that produces structured, source-backed data from the web
-**Depends on**: Phase 1
-**Requirements**: RSRC-01, RSRC-02, RSRC-03
-**Plans**: 2 plans
-
-Plans:
-- [x] 02-01: Web search research logic and structured output
-- [x] 02-02: URL ingestion and unified output contract
-
-### Phase 3: Summarize Primitive
-**Goal**: Research items are transformed into TLDR-authentic newsletter entries with correct voice and structure
-**Depends on**: Phase 2
-**Requirements**: SUMM-01, SUMM-02, SUMM-03
-**Plans**: 1 plan
-
-Plans:
-- [x] 03-01: Complete summarization workflow with few-shot examples, category decision tree, and Quick Links handling
-
-### Phase 4: Format and Orchestrate
-**Goal**: The full pipeline is invocable as a single skill and produces a complete, categorized briefing
-**Depends on**: Phase 3
-**Requirements**: OUTP-01, OUTP-02
-**Plans**: 2 plans
-
-Plans:
-- [x] 04-01: Format primitive with category grouping and dual-format rendering
-- [x] 04-02: SKILL.md orchestrator data-flow annotations and output directory setup
-
-### Phase 5: Documentation and Polish
-**Goal**: A hiring manager can understand the project's value, architecture, and quality within 60 seconds of opening the README
-**Depends on**: Phase 4
-**Requirements**: DOCS-01, DOCS-02
-**Plans**: 2 plans
-
-Plans:
-- [x] 05-01: README creation and project root cleanup
-- [x] 05-02: Example briefing generation, full-project polish sweep, and final verification
+- [x] Phase 1: Skill Architecture (2/2 plans) — completed 2026-03-13
+- [x] Phase 2: Research Primitive (2/2 plans) — completed 2026-03-13
+- [x] Phase 3: Summarize Primitive (1/1 plan) — completed 2026-03-13
+- [x] Phase 4: Format and Orchestrate (2/2 plans) — completed 2026-03-13
+- [x] Phase 5: Documentation and Polish (2/2 plans) — completed 2026-03-13
 
 </details>
 
-### 🚧 v1.1 Architecture Depth and Documentation (In Progress)
+<details>
+<summary>✅ v1.1 Architecture Depth and Documentation (Phases 6-9) — SHIPPED 2026-03-14</summary>
 
-**Milestone Goal:** Deepen the portfolio piece from "I built a thing" to "I think in systems" -- explicit data contracts, proven cross-domain reuse, research enhancements, and a DESIGN.md that connects architecture to TLDR's hiring needs.
+- [x] Phase 6: Contracts and Invariants (1/1 plan) — completed 2026-03-13
+- [x] Phase 7: Research Enhancement (1/1 plan) — completed 2026-03-14
+- [x] Phase 8: Cross-Domain Validation (1/1 plan) — completed 2026-03-14
+- [x] Phase 9: DESIGN.md Capstone (1/1 plan) — completed 2026-03-14
 
-#### Phase 6: Contracts and Invariants
-**Goal**: Every primitive's data contract is explicit, named, and verifiable -- a reader can trace data flow across the entire pipeline without reading source files
-**Depends on**: Phase 5 (v1.0 complete)
-**Requirements**: ARCH-04
-**Success Criteria** (what must be TRUE):
-  1. Each primitive documents its input and output types with named shapes (ResearchItem, TLDRItem) including required/optional field markers
-  2. A reader can trace any field from research output through summarize to format output using the documented contracts alone
-  3. Producer/consumer relationships are stated per primitive without creating coupling (each contract stands alone)
-**Plans**: 1 plan
-
-Plans:
-- [x] 06-01-PLAN.md -- Formalize named types, required/optional markers, and producer/consumer declarations across all three primitives
-
-#### Phase 7: Research Enhancement
-**Goal**: The research primitive produces broader, less redundant results -- more angles searched, duplicate stories consolidated before they reach summarization
-**Depends on**: Phase 6
-**Requirements**: RSRC-04, RSRC-05
-**Success Criteria** (what must be TRUE):
-  1. research.md includes at least one additional query angle (e.g., primary-source/official blog query) beyond the existing pattern
-  2. Deduplication criteria are explicit: same-announcement test, source authority ranking, and completeness scoring are documented as decision rules
-  3. Running the skill on a topic with known duplicate coverage consolidates duplicates rather than listing them separately
-**Plans**: 1 plan
-
-Plans:
-- [x] 07-01-PLAN.md -- Multi-query expansion, explicit dedup decision rules, and runtime validation
-
-#### Phase 8: Cross-Domain Validation
-**Goal**: The skill's composability claim is proven with a working output on a non-AI topic -- not prose about what could work, but an actual briefing in examples/
-**Depends on**: Phase 7
-**Requirements**: ARCH-05
-**Success Criteria** (what must be TRUE):
-  1. A new example output file exists in examples/ on a topic outside AI/ML (e.g., developer tools, cloud infrastructure, cybersecurity)
-  2. The example was generated by the same skill pipeline without modifications to any primitive
-  3. The output demonstrates that multi-query search and deduplication generalize beyond AI topics
-**Plans**: 1 plan
-
-Plans:
-- [x] 08-01-PLAN.md -- Generate developer tools briefing via unchanged pipeline and save to examples/
-
-#### Phase 9: DESIGN.md Capstone
-**Goal**: A hiring manager who reads DESIGN.md understands why the architecture is shaped the way it is, sees the connection to TLDR's needs, and recognizes systems thinking
-**Depends on**: Phase 8
-**Requirements**: DOCS-03, DOCS-04
-**Success Criteria** (what must be TRUE):
-  1. DESIGN.md exists at the project root, uses decision log format (Context / Decision / Rationale / Consequences), and stays under 150 lines
-  2. DESIGN.md includes a cross-boundary contract view showing data flow across all three primitives
-  3. DESIGN.md explicitly connects at least 3 architectural decisions to TLDR's stated hiring needs (composable skills, non-technical enablement, cross-system reuse)
-  4. README.md includes a pointer to DESIGN.md for readers who want architectural depth
-**Plans**: 1 plan
-
-Plans:
-- [x] 09-01-PLAN.md -- Create DESIGN.md with architectural decisions, cross-boundary contract view, and TLDR hiring connections
+</details>
 
 ## Progress
-
-**Execution Order:**
-Phases execute in numeric order: 6 → 7 → 8 → 9
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
