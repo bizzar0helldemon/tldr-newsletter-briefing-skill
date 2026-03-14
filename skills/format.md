@@ -6,27 +6,32 @@ Assemble individual TLDR items into a complete, categorized briefing document.
 
 ## Input Contract
 
+**Consumes:** `TLDRItem[]` from [skills/summarize.md](summarize.md)
+
 A list of TLDR items matching the summarize primitive's output contract:
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `headline` | string | Punchy, informative headline |
-| `summary` | string | 1-2 sentence "so what" summary |
-| `details` | list | 2-4 bullet points with essential facts |
-| `tldr` | string | Single-sentence bottom line |
-| `category` | string | Category tag from voice.md |
-| `source_url` | string | Original source URL |
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `headline` | string | yes | Punchy, informative headline |
+| `summary` | string | yes | 1-2 sentence "so what" summary |
+| `details` | list | yes for full items | 2-4 bullet points with essential facts |
+| `tldr` | string | yes for full items | Single-sentence bottom line |
+| `category` | string | yes | Category tag from voice.md |
+| `source_url` | string | yes | Original source URL |
 
 Plus:
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `topic` | string | For the briefing header |
-| `date` | string | Briefing generation date (YYYY-MM-DD) |
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `topic` | string | yes | For the briefing header |
+| `date` | string | yes | Briefing generation date (YYYY-MM-DD) |
 
-## Output Contract
+## Output Contract: BriefingDocument
 
-A single markdown document with the following structure:
+**Produces:** A single markdown document (written to `output/{slug}-briefing.md`)
+**Consumed by:** End user (human editor)
+
+A `BriefingDocument` is a single markdown document with the following structural contract:
 
 1. **Briefing header** -- topic, date, and item count
 2. **Items grouped by category** with category headers (H2)
