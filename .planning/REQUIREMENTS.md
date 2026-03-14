@@ -92,19 +92,19 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ARCH-04 | TBD | Pending |
-| ARCH-05 | TBD | Pending |
-| RSRC-04 | TBD | Pending |
-| RSRC-05 | TBD | Pending |
-| DOCS-03 | TBD | Pending |
-| DOCS-04 | TBD | Pending |
+| ARCH-04 | Phase 6: Contracts and Invariants | Pending |
+| ARCH-05 | Phase 8: Cross-Domain Validation | Pending |
+| RSRC-04 | Phase 7: Research Enhancement | Pending |
+| RSRC-05 | Phase 7: Research Enhancement | Pending |
+| DOCS-03 | Phase 9: DESIGN.md Capstone | Pending |
+| DOCS-04 | Phase 9: DESIGN.md Capstone | Pending |
 
 **Coverage:**
 - v1.0 requirements: 13 total (13 complete)
 - v1.1 requirements: 6 total
-- Mapped to phases: 0 (awaiting roadmap)
-- Unmapped: 6
+- Mapped to phases: 6/6
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-13*
-*Last updated: 2026-03-13 after v1.1 milestone start*
+*Last updated: 2026-03-13 after v1.1 roadmap creation*

@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** Demonstrate composable systems thinking -- small, reusable primitives that combine into powerful capabilities
-**Current focus:** Milestone v1.1 -- Architecture Depth and Documentation
+**Current focus:** Phase 6 -- Contracts and Invariants
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: --
-Status: Defining requirements
-Last activity: 2026-03-13 -- Milestone v1.1 started
+Phase: 6 of 9 (Contracts and Invariants)
+Plan: 0 of TBD in current phase
+Status: Ready to plan
+Last activity: 2026-03-13 -- v1.1 roadmap created (phases 6-9)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█████░░░░░] 56% (9/TBD plans -- v1.0 complete, v1.1 not yet planned)
 
 ## Performance Metrics
 
@@ -46,26 +46,10 @@ Progress: [░░░░░░░░░░] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- [Roadmap]: 5-phase structure derived from requirement clusters (ARCH, RSRC, SUMM, OUTP, DOCS)
-- [Roadmap]: Format primitive and orchestrator combined into Phase 4 (orchestrator is thin wiring)
-- [01-01]: SKILL.md at project root for hiring manager visibility (not .claude/skills/)
-- [01-01]: Input parameters in body instructions, not custom frontmatter fields
-- [01-01]: Output to output/{topic}-briefing.md, not examples/
-- [01-02]: URL ingestion lives within research.md rather than as separate primitive
-- [01-02]: Output contracts use structured markdown, not JSON/YAML
-- [01-02]: voice.md kept compact as Claude generation reference
-- [02-01]: URL ingestion added as explicit Step 2 in research instructions (was in approach notes, needed for `urls` parameter support)
-- [02-01]: 6 steps instead of 5 to give URL ingestion its own step for clarity
-- [02-02]: WebFetch prompt uses explicit return format for consistent parsing
-- [02-02]: Cross-pool dedup prefers user-provided URLs over search results
-- [03-01]: Category decision tree uses first-match-wins priority to resolve ambiguous items (e.g., Meta AI chips = Big Tech, not AI)
-- [04-01]: Metadata stripping explicitly called out to prevent category/source duplication in formatted output
-- [04-02]: Filename slug generation: lowercase + hyphen replacement (AI Agents -> ai-agents-briefing.md)
-- [04-02]: Completion summary includes item type breakdown (full entries vs quick links)
-- [05-01]: README uses "inspired by" TLDR language (not "replicates")
-- [05-01]: PROJECT_SPEC.md preserved in .planning/ for process visibility
-- [05-02]: Example briefing uses 8 items across 5 categories for comprehensive format demonstration
-- [05-02]: CLAUDE.md retained as shipping artifact for Claude Code-savvy reviewers
+- [v1.1 Roadmap]: 4-phase structure (6-9) derived from research -- contracts before DESIGN.md, primitives before cross-domain demo, DESIGN.md last as capstone
+- [v1.1 Roadmap]: RSRC-04 and RSRC-05 combined into Phase 7 (multi-query feeds dedup, one pipeline run validates both)
+- [v1.1 Roadmap]: Cross-domain demo (Phase 8) before DESIGN.md (Phase 9) so reuse claims are backed by evidence
+- [v1.1 Roadmap]: No phases require additional research -- scope is fully defined from ARCHITECTURE.md analysis
 
 ### Pending Todos
 
@@ -78,5 +62,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-13
-Stopped at: Milestone v1.1 started -- defining requirements
-Resume file: .planning/REQUIREMENTS.md
+Stopped at: v1.1 roadmap created -- ready to plan Phase 6
+Resume file: .planning/ROADMAP.md
