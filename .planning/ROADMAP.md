@@ -49,10 +49,10 @@
   2. ZIP uploads successfully to Claude Desktop via Customize > Skills and skill activates with code execution enabled
   3. Full pipeline (research > summarize > format) runs end-to-end in Desktop, producing briefing output
   4. Tool availability is documented: which tools (WebSearch, WebFetch, Write) work, which need adaptation
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 10-01: Package and validate
+- [ ] 10-01-PLAN.md — Package skill ZIP, upload to Desktop, validate full pipeline, write report
 
 ### Phase 11: Output Adaptation
 **Goal**: Users get briefing output as a viewable, copyable, downloadable Artifact in Desktop while CLI output remains unchanged
@@ -62,7 +62,7 @@ Plans:
   1. Desktop users see the briefing as an Artifact document panel (not a wall of text in chat)
   2. Skill detects execution environment and routes output appropriately — filesystem Write for CLI, Artifact for Desktop
   3. TLDR-authentic format (headline, summary, bullets, TLDR line, category grouping) renders correctly in both CLI and Desktop output
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
 - [ ] 11-01: Artifact output and environment routing
@@ -76,7 +76,7 @@ Plans:
   2. Web search prerequisite (Pro+ plan) is documented prominently so users understand requirements before first use
   3. Step-by-step setup guide walks a non-technical user from zero to working skill (download ZIP, enable code execution, enable web search, upload skill)
   4. Setup guide covers all prerequisites: code execution enabled, web search enabled, Pro+ plan requirement
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
 - [ ] 12-01: Setup guide and invocation tuning
@@ -89,7 +89,7 @@ Plans:
   1. A Desktop conversation example exists showing real end-to-end output from an actual Desktop session (not fabricated)
   2. README includes a Desktop section parallel to the existing CLI Quick Start, giving the hiring manager a clear dual-surface view
   3. DESIGN.md includes a dual-surface architecture note documenting how the same primitives serve both CLI and Desktop
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
 - [ ] 13-01: Desktop example and documentation updates
