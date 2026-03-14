@@ -10,17 +10,20 @@ Research recent developments on a topic using web search and optional URL ingest
 | `audience` | string | no (default: "software engineers") | Who the briefing targets -- influences search terms and relevance filtering |
 | `urls` | list | no | Specific article URLs to fetch and ingest directly alongside search results |
 
-## Output Contract
+## Output Contract: ResearchItem
+
+**Produces:** `ResearchItem[]` (list of 5-8 items)
+**Consumed by:** [skills/summarize.md](summarize.md)
 
 Produce a list of **5-8 research items** in structured markdown. Each item contains:
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `title` | string | Descriptive title of the development |
-| `source_url` | string | Original source URL |
-| `date` | string | Publication or event date (YYYY-MM-DD when available) |
-| `summary` | string | 2-3 sentence factual summary -- lightly narrated, no editorial voice |
-| `key_facts` | list | 3-5 specific facts (numbers, names, dates, technical details) |
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `title` | string | yes | Descriptive title of the development |
+| `source_url` | string | yes | Original source URL |
+| `date` | string | no (default: "unknown") | Publication or event date (YYYY-MM-DD when available) |
+| `summary` | string | yes | 2-3 sentence factual summary -- lightly narrated, no editorial voice |
+| `key_facts` | list | yes (min 2) | 3-5 specific facts (numbers, names, dates, technical details) |
 
 ### Output Template
 

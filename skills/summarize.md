@@ -6,34 +6,39 @@ Transform research items into TLDR-voiced newsletter entries.
 
 ## Input Contract
 
+**Consumes:** `ResearchItem[]` from [skills/research.md](research.md)
+
 A list of research items matching the research primitive's output contract:
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `title` | string | Descriptive title of the development |
-| `source_url` | string | Original source URL |
-| `date` | string | Publication or event date |
-| `summary` | string | 2-3 sentence factual summary |
-| `key_facts` | list | 3-5 specific facts |
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `title` | string | yes | Descriptive title of the development |
+| `source_url` | string | yes | Original source URL |
+| `date` | string | no | Publication or event date |
+| `summary` | string | yes | 2-3 sentence factual summary |
+| `key_facts` | list | yes (min 2) | 3-5 specific facts |
 
 Plus:
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `audience` | string | Carried forward from research -- calibrates tone and technical depth |
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `audience` | string | yes | Carried forward from research -- calibrates tone and technical depth |
 
-## Output Contract
+## Output Contract: TLDRItem
+
+**Produces:** `TLDRItem[]` (one per research item)
+**Consumed by:** [skills/format.md](format.md)
 
 Produce a list of **TLDR items**, one per research item. Each contains:
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `headline` | string | Punchy, informative headline per voice.md guidelines |
-| `summary` | string | 1-2 sentence "so what" for a busy tech professional |
-| `details` | list | 2-4 bullet points with essential facts |
-| `tldr` | string | Single-sentence bottom line |
-| `category` | string | One of the categories defined in voice.md |
-| `source_url` | string | Passed through from the research item |
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `headline` | string | yes | Punchy, informative headline per voice.md guidelines |
+| `summary` | string | yes | 1-2 sentence "so what" for a busy tech professional |
+| `details` | list | yes for full items (min 2, max 4); absent for Quick Links items | 2-4 bullet points with essential facts |
+| `tldr` | string | yes for full items; absent for Quick Links items | Single-sentence bottom line |
+| `category` | string | yes | One of the categories defined in voice.md |
+| `source_url` | string | yes | Passed through from the research item |
 
 ### Output Template
 
