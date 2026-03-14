@@ -1,251 +1,318 @@
-# Architecture Research: v1.1 Integration
+# Architecture Research: v2.0 Claude Desktop Adaptation
 
-**Domain:** Composable Claude Code Skills / Newsletter Briefing Automation
-**Researched:** 2026-03-13
-**Focus:** How v1.1 features integrate with the existing skill architecture
+**Domain:** Adapting a Claude Code SKILL.md skill for Claude Desktop (claude.ai web) targeting non-technical users
+**Researched:** 2026-03-14
+**Focus:** How Claude Desktop integrates with the existing SKILL.md + skills/ architecture
 **Confidence:** HIGH
 
 ## Executive Assessment
 
-**Most v1.1 requirements are already implemented.** A detailed reading of the existing primitives reveals that the v1 build shipped deduplication (RSRC-04), multi-query search (RSRC-05), and structured data contracts (ARCH-04) as part of the core implementation. The actual new work in v1.1 is primarily documentation -- a DESIGN.md file and enhanced cross-domain reuse narrative -- plus minor contract formalization.
+**The existing SKILL.md architecture transfers to Claude Desktop with minimal changes.** Claude.ai (the web app) now supports custom Skills via ZIP upload (Customize > Skills). The SKILL.md file with YAML frontmatter is the same entrypoint used in both Claude Code and Claude Desktop. The `skills/` sub-files are referenced identically. The primary adaptation is output delivery (Artifacts instead of filesystem writes) and description tuning for non-technical invocation.
 
-This is good news for the roadmap: v1.1 is a documentation and polish milestone, not a functional rework.
+This is the strongest possible outcome for the portfolio piece: the same skill works on both surfaces with the same entry file, proving the composability thesis without maintaining two codebases.
 
-## Existing vs New Work Analysis
+## Two Delivery Approaches Evaluated
 
-### Already Implemented (No Code Changes Needed)
+### Approach A: Skills ZIP Upload (RECOMMENDED)
 
-| Requirement | Where It Exists | Evidence |
-|-------------|-----------------|----------|
-| **RSRC-04** (Dedup) | `skills/research.md` Step 5, lines 119-133 | Story-level grouping, primary-source preference, completeness ranking, recency tiebreaker. Fully specified. |
-| **RSRC-05** (Multi-query) | `skills/research.md` Step 1, lines 47-55 | Three distinct queries: broad coverage, audience-targeted, event-focused. Each uses different search angles. |
-| **ARCH-04** (Data contracts) | All three primitives | research.md lines 6-39 (Input + Output Contract sections), summarize.md lines 8-52, format.md lines 8-34. Each has markdown tables with field names, types, and descriptions. |
+Claude.ai supports custom Skills via ZIP upload since late 2025. The user uploads a ZIP containing a folder with SKILL.md at root. Sub-files (skills/research.md, etc.) are included in the ZIP and referenced by relative path from SKILL.md.
 
-### Partially Implemented (Enhancement Needed)
+**How it works:**
+1. Package the existing project as a ZIP: `newsletter-briefing/SKILL.md` + `newsletter-briefing/skills/*.md`
+2. User uploads via Customize > Skills on claude.ai
+3. Claude auto-invokes the skill when the user's message matches the description
+4. SKILL.md orchestrates the pipeline exactly as in Claude Code
 
-| Requirement | What Exists | What's Missing |
-|-------------|-------------|----------------|
-| **ARCH-04** (contracts, enhanced) | Per-primitive contract sections | No centralized contract reference. No explicit cross-reference between research output and summarize input. The contracts are correct but readers must open each file to trace data flow. |
-| **ARCH-05** (Cross-domain reuse) | README.md lines 37-41 table has "Reuse Potential" column; lines 65-76 "Beyond Newsletters" section mentions 3 reuse scenarios | Descriptions are brief one-liners. No worked examples showing how a primitive would actually be invoked in a non-newsletter context. |
+**Advantages:**
+- Same SKILL.md file, same primitives, same frontmatter
+- Proven YAML frontmatter parsing (name, description, allowed-tools)
+- Sub-file references work identically (`[skills/research.md](skills/research.md)`)
+- No rewrite of orchestration logic
+- Directly proves composability: one skill, two surfaces
 
-### Not Yet Implemented (New Work)
+**Constraints:**
+- Requires code execution to be enabled (Settings > Capabilities)
+- Web search availability depends on user's plan (Pro+ recommended)
+- No `Write` tool for filesystem output; must use Artifacts
 
-| Requirement | Deliverable | Scope |
-|-------------|-------------|-------|
-| **DOCS-03** (DESIGN.md) | New file at project root | Architectural rationale document: why composable primitives, why this data flow, why markdown-only, design tradeoffs |
-| **DOCS-04** (TLDR hiring connection) | Section within DESIGN.md | Explicit mapping: design choice -> TLDR hiring need it demonstrates |
+### Approach B: Projects with Knowledge Files (NOT RECOMMENDED)
 
-## Integration Points for New Work
+Claude.ai Projects allow uploading documents as "project knowledge" and setting "project instructions" as a persistent system prompt. The primitives would become knowledge files and SKILL.md's logic would be rewritten as project instructions (plain text, no frontmatter).
 
-### 1. DESIGN.md (New File)
+**Why not:**
+- Requires rewriting the orchestrator (project instructions do not parse YAML frontmatter)
+- Knowledge files use RAG retrieval -- Claude may not load all primitives for every conversation
+- No guaranteed tool availability declaration (no `allowed-tools` equivalent)
+- Creates a maintenance fork: different orchestrator for each surface
+- Does not prove composability -- proves you rewrote the skill for a different platform
 
-**Location:** Project root (`DESIGN.md`)
-**Purpose:** Explain WHY the architecture looks the way it does, not WHAT it does (README covers the what).
-**Reads from:** All existing files for reference -- does not modify any of them.
-**No existing files change.** This is purely additive.
+**Verdict:** Approach A is superior on every dimension. The existing SKILL.md was already designed for the Agent Skills standard, which is the same standard claude.ai uses for custom skills.
 
-**Recommended sections:**
+**Confidence:** HIGH -- verified via [Claude Help Center: How to create custom Skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) and [Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
-```
-DESIGN.md
-  - Why Composable Primitives (not monolithic)
-  - Why Reference Files (not subagent spawning)
-  - Why Structured Contracts (not prose handoffs)
-  - Why Sequential Pipeline (not parallel)
-  - Data Contract Architecture (centralized view of all 3 boundaries)
-  - Cross-Domain Reuse Patterns (worked examples)
-  - Connection to TLDR's Needs (design -> hiring requirement mapping)
-  - Scaling Path (how this evolves in production)
-```
+## Component Mapping: CLI to Desktop
 
-**Key architectural insight:** DESIGN.md should NOT duplicate contract tables from the primitives. It should reference them (`see skills/research.md, Output Contract`) and provide the cross-boundary view -- showing how research output maps field-by-field to summarize input, and summarize output maps to format input.
+### What Stays Identical
 
-### 2. Contract Formalization (Enhancement to DESIGN.md)
-
-**No changes to existing primitives.** The contracts are already well-defined in each file. What DESIGN.md adds is the cross-boundary traceability view:
-
-```
-Research Output          Summarize Input           Match?
-─────────────────────    ─────────────────────     ──────
-title (string)      -->  title (string)            Exact
-source_url (string) -->  source_url (string)       Exact
-date (string)       -->  date (string)             Exact (consumed but not output)
-summary (string)    -->  summary (string)          Exact
-key_facts (list)    -->  key_facts (list)           Exact
-
-Summarize Output         Format Input              Match?
-─────────────────────    ─────────────────────     ──────
-headline (string)   -->  headline (string)         Exact
-summary (string)    -->  summary (string)          Exact
-details (list)      -->  details (list)            Exact
-tldr (string)       -->  tldr (string)             Exact
-category (string)   -->  category (string)         Exact
-source_url (string) -->  source_url (string)       Exact
-```
-
-This analysis confirms the contracts are already perfectly aligned. DESIGN.md documents this alignment explicitly -- it does not need to fix anything.
-
-### 3. Cross-Domain Reuse Demos (Enhancement to DESIGN.md or README)
-
-**Two options for placement:**
-
-| Option | Pro | Con |
-|--------|-----|-----|
-| In DESIGN.md | Keeps README clean; reuse patterns are architecture-level content | Hiring manager may not read DESIGN.md |
-| In README.md | Hiring manager sees reuse immediately | README gets longer, dilutes quick-scan quality |
-
-**Recommendation:** Put worked examples in DESIGN.md, keep the brief reuse table in README as-is. Add a one-liner to README pointing to DESIGN.md for detailed reuse patterns.
-
-**Worked example structure (for DESIGN.md):**
-
-Each reuse demo should show:
-1. The non-newsletter use case (what problem)
-2. Which primitive(s) it uses
-3. What the input looks like
-4. What the output looks like
-5. What (if anything) would need adaptation
-
-**Three concrete reuse demos to include:**
-
-1. **Sponsor Research Workflow** -- Uses research.md to pull structured competitive data on a prospective advertiser. Input: company name as topic, "sales team" as audience. Output: structured items with key facts about the company's recent moves. Zero modifications to the primitive needed.
-
-2. **Slack Digest Workflow** -- Uses summarize.md to condense a batch of Slack messages into scannable items. Input: structured items extracted from Slack (title = thread subject, key_facts = key messages). Output: TLDR-style summaries. Requires a Slack-to-structured-item adapter upstream, but summarize.md itself works unchanged.
-
-3. **Team Update Document** -- Uses format.md to assemble any categorized content into a consistent document. Input: items with category tags from any source. Output: grouped markdown with headers and separators. Zero modifications needed.
-
-## Component Boundaries (Updated for v1.1)
+| Component | CLI Behavior | Desktop Behavior | Changes Needed |
+|-----------|-------------|-----------------|----------------|
+| `SKILL.md` (orchestrator) | Read from `.claude/skills/` or project dir | Read from uploaded ZIP | NONE -- same file |
+| `skills/research.md` | Referenced via relative path | Referenced via relative path in ZIP | NONE |
+| `skills/summarize.md` | Referenced via relative path | Referenced via relative path in ZIP | NONE |
+| `skills/voice.md` | Referenced via relative path | Referenced via relative path in ZIP | NONE |
+| Data contracts (ResearchItem, TLDRItem, BriefingDocument) | Structured markdown between primitives | Same structured markdown | NONE |
+| Pipeline sequence (research -> summarize -> format) | Sequential, inline execution | Sequential, inline execution | NONE |
 
 ### What Changes
 
-```
-v1 Architecture                          v1.1 Architecture
-─────────────────                        ──────────────────
-SKILL.md (orchestrator)                  SKILL.md (no changes)
-skills/research.md                       skills/research.md (no changes)
-skills/summarize.md                      skills/summarize.md (no changes)
-skills/format.md                         skills/format.md (no changes)
-skills/voice.md                          skills/voice.md (no changes)
-README.md                               README.md (minor: add DESIGN.md pointer)
-                                         DESIGN.md (NEW)
-```
+| Component | CLI Behavior | Desktop Behavior | Change Required |
+|-----------|-------------|-----------------|-----------------|
+| `skills/format.md` output step | Writes to `output/{slug}-briefing.md` via `Write` tool | Presents as Artifact for viewing/copying/downloading | SMALL -- one instruction change in format.md or SKILL.md |
+| Invocation | `/newsletter-briefing` slash command or description match | Description match only (no slash commands in web) | NONE to file -- but description quality is critical |
+| Post-completion summary | CLI-style status block | Conversational summary | SMALL -- tone adjustment in SKILL.md output section |
+| `allowed-tools` | Pre-approves WebSearch, WebFetch, Read, Write | Pre-approves same tools; `Write` may produce Artifacts instead of files | VERIFY -- confirm tool behavior in Desktop sandbox |
 
-**Total files modified:** 1 (README.md -- one line added)
-**Total files created:** 1 (DESIGN.md)
-**Total primitives modified:** 0
+### Desktop-Specific Capabilities
 
-### Architectural Integrity
+| Capability | Available | Notes |
+|------------|-----------|-------|
+| WebSearch | Yes (paid plans) | Claude's web search works in skill execution. User must have web search enabled. |
+| WebFetch | Needs verification | WebFetch is a Claude Code tool. In Desktop, Claude may read URLs through its native web browsing. The research primitive should work but the exact tool name may differ. |
+| Read (file access) | Within skill ZIP | Claude can read files included in the skill package |
+| Write (filesystem) | Limited | Desktop skill sandbox may not write to user filesystem. Output goes to Artifacts. |
+| Artifacts | Yes | Markdown artifacts render with full formatting. Perfect for BriefingDocument output. |
+| Code execution | Yes (must be enabled) | Required for Skills to function in Desktop |
 
-v1.1 does not alter the runtime architecture. The skill pipeline (research -> summarize -> format) is unchanged. No new primitives. No new data flows. No contract modifications. This is a documentation-only milestone that makes the existing architecture more visible and defensible.
-
-## Data Flow (Unchanged)
+## Project Structure (v2.0)
 
 ```
-Topic + Audience
-      |
-      v
-  research.md ──── WebSearch (3 queries) + WebFetch (user URLs)
-      |                 |
-      |            Step 5: story-level dedup (already exists)
-      |
-      v
-  [5-8 structured items: title, source_url, date, summary, key_facts]
-      |
-      v
-  summarize.md ──── voice.md reference
-      |
-      v
-  [5-8 TLDR items: headline, summary, details, tldr, category, source_url]
-      |
-      v
-  format.md
-      |
-      v
-  [Complete markdown briefing grouped by category]
-      |
-      v
-  output/{slug}-briefing.md
+TLDR_Demo_Skill/
+  CLAUDE.md              -- Project context (unchanged)
+  README.md              -- Updated: add Desktop usage section
+  DESIGN.md              -- Updated: add dual-surface architecture note
+  SKILL.md               -- Orchestrator (minor output adaptation)
+  skills/
+    research.md          -- Research primitive (unchanged)
+    summarize.md         -- Summarize primitive (unchanged)
+    format.md            -- Format primitive (minor: artifact output option)
+    voice.md             -- Voice reference (unchanged)
+  desktop/
+    SETUP_GUIDE.md       -- NEW: step-by-step Desktop installation guide
+  output/                -- CLI-only output directory (unchanged)
+  examples/
+    ai-agents-briefing.md           -- CLI example (unchanged)
+    desktop-conversation.md         -- NEW: example Desktop interaction
+  .gitignore             -- Updated: ignore ZIP packaging artifacts
 ```
 
-No changes to this flow in v1.1.
+**Key architectural decision: NO separate Desktop orchestrator.** The same SKILL.md works in both surfaces. The `desktop/` directory contains only setup documentation and packaging instructions -- not a fork of the skill logic.
 
-## Build Order for v1.1
+### ZIP Package Structure
 
-Given that v1.1 is documentation-focused with no primitive changes, the build order is straightforward:
+For Desktop upload, the skill is packaged as:
 
-### Step 1: Verify Existing Implementations (RSRC-04, RSRC-05, ARCH-04)
+```
+newsletter-briefing.zip
+  newsletter-briefing/
+    SKILL.md
+    skills/
+      research.md
+      summarize.md
+      format.md
+      voice.md
+```
 
-**What:** Confirm that dedup, multi-query, and contracts are working correctly in the existing primitives. Run the skill on a test topic and verify:
-- Three distinct search queries fire (RSRC-05)
-- Duplicate stories are merged (RSRC-04)
-- Data flows correctly between primitives without loss (ARCH-04)
+This is a direct ZIP of the existing project structure (minus non-skill files like README, DESIGN.md, .planning/, etc.). The ZIP contains only what Claude needs to execute the skill.
 
-**Why first:** Before documenting these as "complete," verify they work. If any are broken, fix before documenting.
+## Data Flow Comparison
 
-**Estimated effort:** Small -- read and verify, no writing.
+### CLI (existing -- unchanged)
 
-### Step 2: Write DESIGN.md
+```
+User: "/newsletter-briefing AI agents" or natural language
+    |
+    v
+SKILL.md activated (frontmatter parsed, tools pre-approved)
+    |
+    v
+Claude reads skills/research.md --> WebSearch x5 + optional WebFetch
+    |
+    v
+ResearchItem[] (5-8 items, structured markdown in conversation)
+    |
+    v
+Claude reads skills/summarize.md + skills/voice.md
+    |
+    v
+TLDRItem[] (headline, summary, details, tldr, category)
+    |
+    v
+Claude reads skills/format.md
+    |
+    v
+BriefingDocument --> Write to output/{slug}-briefing.md
+    |
+    v
+CLI status summary to user
+```
 
-**What:** Create the architectural rationale document with all sections listed in Integration Point 1 above. Include contract traceability tables and cross-domain reuse worked examples.
+### Desktop (new)
 
-**Why second:** This is the primary deliverable. Everything else depends on this being done well.
+```
+User: "Create a briefing about AI agents" (natural language in web chat)
+    |
+    v
+Claude matches request to skill description, activates skill
+    |
+    v
+SKILL.md activated (same frontmatter, same tools)
+    |
+    v
+Claude reads skills/research.md --> web search + URL reading
+    |
+    v
+ResearchItem[] (same structure, inline in conversation)
+    |
+    v
+Claude reads skills/summarize.md + skills/voice.md
+    |
+    v
+TLDRItem[] (same structure)
+    |
+    v
+Claude reads skills/format.md
+    |
+    v
+BriefingDocument --> Presented as Artifact (viewable, copyable, downloadable)
+    |
+    v
+Conversational summary to user
+```
 
-**Estimated effort:** Medium -- substantive writing, but informed by existing architecture that is well-understood.
+**The pipeline is identical.** Only the output delivery mechanism changes: filesystem write (CLI) vs. Artifact (Desktop). The data contracts, primitive references, and sequential flow are the same.
 
-**Dependencies:** Step 1 (need verified understanding of what exists).
+## Integration Points
 
-### Step 3: Update README.md
+### 1. SKILL.md Description -> Desktop Auto-Invocation
 
-**What:** Add a single line or short paragraph pointing to DESIGN.md for architectural depth and reuse patterns. Do not restructure README -- it is already portfolio-quality.
+The `description` field in SKILL.md frontmatter is the primary integration point between the skill and Desktop's invocation system. Claude uses this description to decide when to activate the skill. Current description (194 chars):
 
-**Why third:** Depends on DESIGN.md existing.
+> "Generates a TLDR-style newsletter briefing on a given topic. Use when asked to create a newsletter briefing, tech roundup, curated summary, or digest of recent developments."
 
-**Estimated effort:** Minimal -- 1-2 lines added.
+This description must cover the semantic space of how non-technical users phrase requests. It already includes good trigger phrases ("newsletter briefing," "tech roundup," "curated summary," "digest"). May benefit from adding "Accepts a topic like 'AI agents'" for concreteness, if within 200-char limit.
 
-### Step 4: Update REQUIREMENTS.md
+### 2. allowed-tools -> Desktop Tool Availability
 
-**What:** Mark ARCH-04, ARCH-05, RSRC-04, RSRC-05, DOCS-03, DOCS-04 with status and traceability.
+`allowed-tools: WebSearch, WebFetch, Read, Write` in frontmatter pre-approves these tools in Claude Code. In Desktop, the same mechanism should work (Skills use the same frontmatter standard), but tool availability may differ:
+- **WebSearch:** Available on paid plans when user has web search enabled
+- **WebFetch:** May not exist as a named tool in Desktop; Claude's web browsing may handle URL fetching natively
+- **Read:** Works for files within the skill package
+- **Write:** May route to Artifact creation rather than filesystem in Desktop
 
-**Why last:** All work complete, can now mark requirements accurately.
+This is the highest-risk integration point. Needs validation during implementation.
 
-**Estimated effort:** Minimal.
+### 3. Format Primitive -> Artifact Output
 
-## Risks and Considerations
+The format primitive's final instruction currently says: "Write the final briefing to `output/{slug}-briefing.md`."
 
-### Risk 1: Over-documenting What Already Works
+For Desktop, this should become: "Present the final briefing as an Artifact" (or conditionally: "If filesystem write is available, write to output/. Otherwise, present as an Artifact.").
 
-**What could go wrong:** DESIGN.md becomes redundant with README and primitive files, adding bulk without value.
-**Prevention:** DESIGN.md must answer WHY questions. If a section answers WHAT or HOW, it belongs in README or the primitive file, not DESIGN.md. Apply this filter during writing.
+This is a one-line change in either SKILL.md (orchestrator) or skills/format.md (primitive). Placing the conditional in SKILL.md preserves format.md's surface-agnosticism.
 
-### Risk 2: Modifying Primitives Unnecessarily
+### 4. ZIP Packaging -> Installation
 
-**What could go wrong:** Temptation to "enhance" dedup or multi-query when they already work. Changes risk breaking a working pipeline for a demo project.
-**Prevention:** v1.1 scope is documentation. If primitives need changes, that is a separate milestone. The existing implementations satisfy the requirements as written.
+The skill must be packageable as a ZIP for Desktop upload. This means:
+- A packaging script or instructions in `desktop/SETUP_GUIDE.md`
+- The ZIP must contain a folder (not loose files) with SKILL.md at root
+- Only skill-execution files included (no README, DESIGN.md, .planning/, etc.)
 
-### Risk 3: Cross-Domain Reuse Examples Feel Contrived
+## Architectural Patterns
 
-**What could go wrong:** Worked examples of reuse that are obviously hypothetical undermine the composability argument.
-**Prevention:** Keep examples grounded in TLDR's actual business context (sponsor research, Slack digests, team updates). These are real workflows the hiring company runs.
+### Pattern 1: Single Skill, Dual Surface
+
+**What:** One SKILL.md + one set of primitives serves both Claude Code (CLI) and Claude Desktop (web).
+**Why:** Proves composability. Shows the hiring manager that the same skill works for developers (CLI) and non-technical teammates (Desktop) without forking.
+**Implementation:** The skill files are identical. Only the delivery mechanism (how the user installs it, how output is presented) differs. Installation differences live in documentation, not in the skill itself.
+
+### Pattern 2: Conditional Output Routing
+
+**What:** SKILL.md detects the execution environment and routes output accordingly.
+**Why:** Users in CLI expect a file. Users in Desktop expect an Artifact. The skill should do the right thing without the user specifying.
+**Implementation:** Add a conditional in SKILL.md's output section: "If you can write to the filesystem, write to output/{slug}-briefing.md. Always present the briefing as a well-formatted response or Artifact for the user to review."
+
+### Pattern 3: Description-Driven Invocation
+
+**What:** The SKILL.md description field is optimized for natural language matching across both surfaces.
+**Why:** In Claude Code, users can use `/skill-name`. In Desktop, description matching is the only invocation mechanism. The description must cover how non-technical users naturally phrase requests.
+**Implementation:** Test the description with varied prompts: "Create a briefing about X," "What's happening in X this week?", "Summarize recent news about X," "Tech roundup on X."
+
+## Anti-Patterns to Avoid
+
+### Anti-Pattern 1: Forking the Skill for Desktop
+
+**What:** Creating a separate `desktop/SKILL.md` or `desktop/skills/*.md` with Desktop-specific instructions.
+**Why bad:** Destroys the composability proof. Creates maintenance burden. Signals that the architecture is not actually portable.
+**Instead:** One skill, two surfaces. Put surface-specific differences in the orchestrator's output section, not in separate files.
+
+### Anti-Pattern 2: Rewriting as a Claude Project
+
+**What:** Converting the skill into a Claude Project with project instructions and knowledge files instead of using the Skills ZIP upload.
+**Why bad:** Projects use a fundamentally different knowledge model (RAG retrieval, project instructions as system prompt). Converting discards the SKILL.md architecture that the portfolio piece is built to demonstrate.
+**Instead:** Use the Skills system. It was designed for exactly this use case.
+
+### Anti-Pattern 3: Over-Documenting the Delta
+
+**What:** Writing extensive documentation about "how Desktop differs from CLI" that makes the adaptation seem larger than it is.
+**Why bad:** The whole point is that the adaptation is small. If you need 2000 words to explain the differences, the architecture is not portable enough.
+**Instead:** The SETUP_GUIDE.md should be short (under 200 lines). The README update should be a brief new section. The skill files themselves should have minimal or zero changes.
+
+## Build Order Recommendation
+
+Based on dependency analysis:
+
+1. **Verify SKILL.md works in Desktop** -- Upload existing skill as ZIP to claude.ai, test with a real prompt. This validates the core assumption before any changes. If it works as-is, the adaptation scope shrinks dramatically.
+
+2. **Adapt output routing** -- If verification reveals the `Write` tool behaves differently in Desktop, add conditional output logic to SKILL.md's output section. Test Artifact generation.
+
+3. **Tune description for non-technical invocation** -- Test with varied natural-language prompts to ensure the skill activates reliably. Adjust description if needed (within 200-char limit).
+
+4. **Write SETUP_GUIDE.md** -- Step-by-step Desktop installation guide with ZIP packaging instructions. Target: a non-technical TLDR editor can follow this from scratch.
+
+5. **Generate Desktop example output** -- Run the skill in Desktop and capture an example conversation for `examples/desktop-conversation.md`.
+
+6. **Update README and DESIGN.md** -- Add Desktop usage section to README. Add dual-surface architecture note to DESIGN.md.
+
+**Critical dependency:** Step 1 must happen first. If the skill does not work in Desktop at all (e.g., tool availability issues), the entire adaptation strategy changes.
 
 ## Confidence Assessment
 
 | Area | Confidence | Reason |
 |------|------------|--------|
-| Existing implementations satisfy requirements | HIGH | Direct reading of source files confirms dedup, multi-query, and contracts are implemented |
-| No primitive changes needed | HIGH | Contract alignment verified field-by-field in this analysis |
-| DESIGN.md scope and structure | MEDIUM | Content is clear, but quality depends on execution -- architectural writing is subjective |
-| README changes are minimal | HIGH | README is already portfolio-quality; only a DESIGN.md pointer is needed |
+| Skills ZIP upload works in claude.ai | HIGH | Verified via official Claude Help Center docs |
+| Same SKILL.md works in both surfaces | HIGH | Agent Skills standard is shared; frontmatter is the same |
+| Primitive files work as sub-file references in ZIP | HIGH | Official docs confirm ZIP structure with sub-files |
+| WebSearch available in Desktop skills | MEDIUM | Web search is available in Desktop, but exact tool-name behavior in skill context needs validation |
+| WebFetch available in Desktop skills | LOW | WebFetch is documented as a Claude Code tool; Desktop may use different URL-reading mechanism |
+| Write tool behavior in Desktop | MEDIUM | Desktop skills may sandbox filesystem writes; output may route to Artifacts |
+| Description-based auto-invocation | HIGH | Official docs describe this as the primary Desktop invocation mechanism |
 
 ## Sources
 
-- Direct analysis of existing codebase files (HIGH confidence -- primary source)
-  - `SKILL.md` (73 lines, orchestrator)
-  - `skills/research.md` (140 lines, research primitive with dedup and multi-query)
-  - `skills/summarize.md` (185 lines, summarize primitive with contracts)
-  - `skills/format.md` (145 lines, format primitive with contracts)
-  - `skills/voice.md` (47 lines, shared voice reference)
-  - `README.md` (88 lines, existing reuse descriptions)
-  - `.planning/REQUIREMENTS.md` (v2 requirement definitions)
+### HIGH Confidence
+- [How to create custom Skills - Claude Help Center](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) -- ZIP structure, frontmatter, upload process
+- [Use Skills in Claude - Claude Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude) -- Platform support (claude.ai confirmed), auto-invocation, code execution requirement
+- [Extend Claude with skills - Claude Code Docs](https://code.claude.com/docs/en/skills) -- Full SKILL.md specification, frontmatter reference, sub-file references, allowed-tools
+
+### MEDIUM Confidence
+- [Enabling and using web search - Claude Help Center](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search) -- Web search availability by plan
+- [What are artifacts? - Claude Help Center](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) -- Artifact capabilities for output
+- Direct analysis of existing codebase -- architecture portability assessment
+
+### LOW Confidence (Needs Validation)
+- WebFetch tool availability in Desktop skill sandbox -- not documented for Desktop
+- Write tool behavior in Desktop skill sandbox -- may differ from CLI behavior
+- Exact auto-invocation matching sensitivity for non-technical user phrases
 
 ---
-*Architecture research for v1.1 milestone: TLDR Newsletter Briefing Skill*
-*Researched: 2026-03-13*
+*Architecture research for v2.0 milestone: Claude Desktop Adaptation*
+*Researched: 2026-03-14*

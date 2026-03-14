@@ -1,17 +1,36 @@
 # Project Research Summary
 
-**Project:** TLDR Newsletter Briefing Skill — v1.1 Enhancements
-**Domain:** Claude Code SKILL.md — Composable AI Skill for Newsletter Automation
-**Researched:** 2026-03-13
-**Confidence:** HIGH
+**Project:** TLDR Newsletter Briefing Skill — v2.0 Claude Desktop Adaptation
+**Domain:** Claude Skill portability — CLI to web UI adaptation for non-technical users
+**Researched:** 2026-03-14
+**Confidence:** MEDIUM (HIGH on platform mechanics, LOW on specific tool sandbox behavior — see contradiction below)
+
+---
+
+## CRITICAL: Researcher Contradiction on SKILL.md Frontmatter in Desktop
+
+Three researchers (STACK.md, FEATURES.md, ARCHITECTURE.md) claim that **SKILL.md + YAML frontmatter works identically in Claude Desktop via ZIP upload** — same format as Claude Code, same `allowed-tools` behavior, same sub-file references. PITFALLS.md implies the opposite: it flags the risk that Desktop will not parse frontmatter and warns that the Projects approach "requires rewriting SKILL.md as project instructions (no frontmatter support)." This is written as a pitfall to *avoid*, but the language suggests firsthand knowledge that frontmatter does not work in the Projects path — it does not clearly distinguish the Skills ZIP path from the Projects path.
+
+**Reconciliation:** This is not a clean contradiction. PITFALLS.md is warning about a *wrong approach* (using Claude Projects instead of Skills ZIP upload), and the "no frontmatter support" statement applies to Claude Projects, not to Skills ZIP upload. The three researchers confirming frontmatter support are all talking about the Skills ZIP upload path. The conflict dissolves when you separate the two mechanisms:
+
+| Mechanism | Frontmatter | Primitives | Notes |
+|-----------|-------------|------------|-------|
+| Skills ZIP upload (Customize > Skills) | YES — same SKILL.md standard | YES — sub-files in ZIP | Recommended path. All three researchers agree on this. Official docs cited. |
+| Claude Projects (project instructions) | NO — plain text only | RAG-only retrieval | Wrong path for this use case. PITFALLS.md correctly identifies this as the critical failure mode. |
+
+**Verdict: STACK.md and ARCHITECTURE.md are correct that Skills ZIP upload preserves frontmatter.** PITFALLS.md is also correct that frontmatter does not work in Projects. The apparent contradiction is a scope mismatch — different mechanisms described without clear labeling in PITFALLS.md's Pitfall 1.
+
+**Remaining uncertainty:** Whether `allowed-tools` frontmatter is *enforced* in Desktop's sandbox the same way it is in Claude Code, or whether it is merely advisory. The tool availability gap (WebFetch specifically) is real and low-confidence regardless. This must be validated empirically in Phase 1.
+
+---
 
 ## Executive Summary
 
-This research covers the v1.1 milestone for a completed, working Claude Code skill. The v1.0 build (SKILL.md orchestrator, three composable primitives, voice reference, example output, README) is already shipped. The v1.1 milestone is a documentation and polish milestone, not a functional rework. The key finding from ARCHITECTURE.md is unambiguous: deduplication (RSRC-04), multi-query search (RSRC-05), and data contracts (ARCH-04) are already implemented in the existing primitives. The actual new work is one new file (DESIGN.md) and one new example output, plus minor refinements to research.md and README.md.
+The v2.0 milestone adapts the existing TLDR Newsletter Briefing Skill for Claude Desktop (claude.ai web UI), targeting non-technical TLDR editors who have Claude Pro but have never used the CLI. Research across four areas confirms that claude.ai now supports custom Skills via ZIP upload using the same SKILL.md + YAML frontmatter standard as Claude Code. The existing skill architecture — SKILL.md orchestrator, four composable primitives, three typed data contracts — transfers to Desktop with minimal functional changes. The adaptation proves the composability thesis: one skill, two surfaces, no fork.
 
-The recommended approach is to write a DESIGN.md at the project root that answers WHY the architecture looks the way it does — not what it does (README covers that) — and to prove cross-domain reusability with one concrete working example, not prose descriptions. The DESIGN.md is the highest-leverage deliverable: it transforms the portfolio piece from "I built a thing" to "I think in systems." The content already exists in the codebase; the work is surfacing it as defensible architectural decisions. STACK.md confirms no new tools or dependencies are needed — all v1.1 features are achievable through tightening existing markdown files.
+The sole functional change is output delivery. CLI execution writes the BriefingDocument to the filesystem via the `Write` tool. Desktop execution must present output as an Artifact (the web UI's document panel) because the filesystem is not user-accessible. This is a one-instruction change in the orchestrator. All primitives and data contracts remain unchanged. The most significant non-trivial work is documentation: a step-by-step setup guide for non-technical users, a Desktop-generated example output, and a README update.
 
-The primary risks are over-engineering and over-explaining. PITFALLS.md identifies three critical failure modes: a DESIGN.md that reads like a textbook instead of a decision log (destroys credibility), data contracts that create coupling instead of clarity (contradicts the composability claim), and cross-domain reuse examples that are hypothetical rather than proven (worse than not including them). All three are prevented by the same discipline: do less, more precisely. The secondary risk is modifying the working pipeline unnecessarily and introducing regressions — since there are no automated tests, every primitive edit requires a full pipeline run to verify.
+The primary risk category is tool sandbox behavior in Desktop. WebFetch (used by the research primitive for URL ingestion and snippet enrichment) is documented as a Claude Code tool and its availability in Desktop's skill sandbox is unconfirmed. Web search is available on paid plans but will silently degrade to hallucinated output if disabled or on a free tier — the skill must proactively guard against this. Neither of these risks blocks the adaptation strategy; they require empirical validation during Phase 1 before any code changes are made. The wrong alternative path — converting the skill to a Claude Project with project instructions and knowledge files — must be explicitly rejected. It would require rewriting the orchestrator, introduce unreliable RAG retrieval for primitives, and destroy the composability proof that is the portfolio's core argument.
 
 ---
 
@@ -19,110 +38,133 @@ The primary risks are over-engineering and over-explaining. PITFALLS.md identifi
 
 ### Recommended Stack
 
-v1.1 adds zero new dependencies. The entire milestone is achievable by editing and creating markdown files. This is the correct outcome: adding external tooling (JSON Schema validators, embedding models, testing frameworks) would undermine the skill's core thesis that Claude's native capabilities are sufficient for powerful composable workflows.
+See full detail: `.planning/research/STACK.md`
 
-**Core technologies (unchanged from v1.0):**
-- **Claude Code SKILL.md (Agent Skills 2.0+):** No new frontmatter fields needed for v1.1 features
-- **WebSearch (`web_search_20260209`):** Same tool, v1.1 refines query construction in research.md — more calls (up to 4-5 per invocation) but no new capabilities
-- **Markdown tables:** The correct format for data contracts in a prompt architecture context — Claude reads and follows these; JSON Schema would be non-functional theater
-- **Simplified MADR format:** The recommended format for DESIGN.md architectural decisions (Context / Decision / Rationale / Consequences), simplified from full MADR which has overhead inappropriate for a solo portfolio project
+The v2.0 adaptation introduces zero new dependencies. The existing stack (Claude's native capabilities: WebSearch, WebFetch, Read, Write, Artifacts) covers all requirements on both surfaces. The delivery mechanism changes from CLI-local to ZIP upload, but the skill files are identical.
 
-**What NOT to add (explicitly researched):** JSON Schema for contracts, vector embeddings for dedup, separate skill files per reuse demo, OpenAPI documentation, Mermaid diagrams, MCP server integration code, automated testing frameworks.
+**Core technologies:**
+- **Claude.ai Skills (ZIP upload):** Desktop delivery surface — accepts the same SKILL.md + frontmatter as Claude Code via Customize > Skills. Available on all plans; web search requires Pro or higher.
+- **SKILL.md + YAML frontmatter:** Shared orchestrator format — the Agent Skills standard that both Claude Code and Claude Desktop consume. This is the portability foundation.
+- **Artifacts:** Desktop output delivery — replaces `Write` to filesystem. Markdown renders natively as a viewable, copyable, downloadable document panel.
+
+**Critical version/plan requirement:** Web search requires Claude Pro ($20/mo) or higher. Free-tier users will experience silent research degradation. This must be stated in prerequisites, not buried in documentation.
 
 ### Expected Features
 
-**Must have (table stakes for v1.1 to justify the milestone):**
-- DESIGN.md architectural rationale document — separates "how to use" from "why it's built this way"; the single highest-signal deliverable for a hiring evaluation
-- Explicit data contracts between primitives — the composability claim must be concrete and verifiable, not aspirational; extract and formalize existing implicit contracts from primitive files
-- Architectural invariants documented — 5-8 rules the system follows with rationale; the highest-signal section of DESIGN.md for a systems-thinking evaluation
-- Cross-domain reuse documentation — one concrete working example (not prose) proving the skill generalizes beyond AI newsletter topics
+See full detail: `.planning/research/FEATURES.md`
 
-**Should have (differentiators, P2 priority):**
-- Story deduplication enhancement — tighten the existing Step 5 in research.md with explicit semantic grouping criteria for same-announcement detection
-- Multi-query search refinement — add one primary-source query angle (`{topic} official blog announcement {year}`) to the existing 3-query pattern; cap at 4 queries
-- Contract versioning philosophy — 1-2 paragraphs documenting additive-only change rules; shows production-grade thinking
-- Source authority scoring rubric — formalize the existing implicit priority cascade (primary > complete > recent) in research.md
+**Must have (table stakes — milestone is empty without these):**
+- ZIP-packaged skill — existing files repackaged for Desktop upload, no content changes
+- Artifact-based output — one instruction change; BriefingDocument presented as document panel, not chat wall
+- Web search prerequisite documented — clear Pro+ requirement prevents silent hallucination failure
+- Code execution enabled — prerequisite for Skills to activate; must be Step 1 of setup guide
+- Setup guide — non-technical user can install from scratch; high portfolio signal for UX empathy
 
-**Defer to v2+:**
-- Alternative format templates (non-TLDR output formats)
-- MCP server integration implementation
-- Multi-topic orchestration across verticals
-- Batch processing features
+**Should have (differentiators for the portfolio piece):**
+- Desktop conversation example — proves the skill works without requiring the reviewer to install it
+- README Desktop section — parallel to existing CLI Quick Start; shows dual-surface design intent
+- DESIGN.md dual-surface note — documents the architectural achievement explicitly
+- Single skill, dual surface — the composability proof delivered through documentation, not code
+
+**Defer:**
+- Conditional output routing (detect environment, route automatically) — nice but not essential if Artifact output satisfies Desktop users. CLI users already have working flow.
+- MCP server integration — future extension; scope creep for v2.0
+- Multi-step approval workflow — over-engineering for target user (non-technical editors want one prompt, one briefing)
 
 ### Architecture Approach
 
-v1.1 is a documentation milestone. The runtime architecture is unchanged: SKILL.md orchestrates three sequential primitives (research → summarize → format) with data flowing through conversation context as structured items. No new primitives, no new data flows, no contract modifications. The total change surface is: one new file (DESIGN.md), one minor README addition (pointer to DESIGN.md), and one new example file. ARCHITECTURE.md confirmed that field-by-field contract alignment between all three primitives is already correct — there is nothing to fix, only to document.
+See full detail: `.planning/research/ARCHITECTURE.md`
 
-**Major components (unchanged):**
-1. **SKILL.md (Orchestrator)** — sequences primitives, handles argument parsing, no independent logic beyond pipeline wiring
-2. **skills/research.md (Research Primitive)** — WebSearch + WebFetch, structured item extraction, story-level deduplication, multi-query coverage
-3. **skills/summarize.md (Summarize Primitive)** — transforms structured items into TLDR-voice summaries with defined headline/bullets/tldr/category shape
-4. **skills/format.md (Format Primitive)** — assembles items into categorized markdown briefing
-5. **DESIGN.md (NEW)** — architectural rationale, cross-boundary contract view, invariants, reuse patterns, TLDR hiring connection
-6. **skills/voice.md (Unchanged)** — shared editorial voice reference consumed by summarize.md
+The existing SKILL.md architecture is already structured for the Agent Skills standard, which is the same standard claude.ai uses for Skills ZIP upload. There is no separate Desktop orchestrator. The `desktop/` directory added in v2.0 contains only setup documentation and packaging instructions — not a fork of the skill logic. The pipeline (research → summarize → format, with ResearchItem[], TLDRItem[], BriefingDocument contracts) is identical across both surfaces. Only the terminal output step differs.
 
-**Verified contract alignment (from ARCHITECTURE.md):**
-- Research output fields → Summarize input fields: all exact matches (title, source_url, date, summary, key_facts)
-- Summarize output fields → Format input fields: all exact matches (headline, summary, details, tldr, category, source_url)
+**Major components:**
+1. **SKILL.md (orchestrator)** — unchanged except output section adds Artifact instruction alongside existing Write instruction
+2. **skills/research.md** — unchanged; WebFetch reference may need rewording to tool-agnostic language if Desktop sandbox confirms WebFetch unavailability
+3. **skills/summarize.md + skills/voice.md + skills/format.md** — unchanged
+4. **desktop/SETUP_GUIDE.md** — new; step-by-step Desktop installation for non-technical users
+5. **examples/desktop-conversation.md** — new; real Desktop session capture proving end-to-end function
+
+**ZIP package structure:**
+```
+newsletter-briefing.zip
+  newsletter-briefing/          <- wrapping folder required; loose files at root will fail
+    SKILL.md
+    skills/
+      research.md
+      summarize.md
+      format.md
+      voice.md
+```
+Only skill-execution files. No README, DESIGN.md, .planning/, .git/, or examples/.
 
 ### Critical Pitfalls
 
-1. **DESIGN.md reads like a textbook, not a decision log** — Avoid by using the Decision → Context → Alternatives → Why This One format throughout. Every section must reference actual file names, data shapes, and concrete tradeoffs in this project. If a paragraph could apply to any project, delete it. Keep under 150 lines. Detection: sections starting with "Composability is..." or exceeding 200 lines.
+See full detail: `.planning/research/PITFALLS.md`
 
-2. **Data contracts create coupling instead of clarity** — Each primitive's contract must describe what IT needs and produces, independently — not "accepts output of research.md." The test: can you describe what format.md accepts without naming summarize.md? If not, the contract is coupling disguised as documentation. Avoid creating a separate `contracts/` directory or `DATA_CONTRACTS.md` — refine existing input/output tables in-place.
+1. **Using Claude Projects instead of Skills ZIP upload** — Requires rewriting the orchestrator as plain-text project instructions (no frontmatter), subjects primitives to unreliable RAG retrieval, destroys the composability proof. Prevention: use Customize > Skills > Upload ZIP, not the Projects feature.
 
-3. **Cross-domain reuse examples are hypothetical** — "Could be used for" language without a working demo is worse than the existing README description. Pick ONE example and execute it end-to-end with an actual output file in `examples/`. Best candidate: summarize.md on non-newsletter input (meeting action items → TLDR-style summary). The primitive's structured summarization capability is genuinely generic.
+2. **Web search silently degrading on free/disabled plans** — Research primitive falls back to training-data hallucination with no warning to the user. Consequences are invisible to a non-technical editor. Prevention: add explicit "you MUST use web search — if unavailable, tell the user" instruction in SKILL.md; document Pro+ requirement prominently.
 
-4. **Unnecessary primitive edits break the working pipeline** — There are no automated tests. Every research.md edit requires a full pipeline run (SKILL.md → research → summarize → format → output) before shipping. The existing dedup and multi-query implementations satisfy requirements as written. Enhancement scope: tighten wording, add edge case criteria. Do not restructure.
+3. **WebFetch unavailable in Desktop sandbox** — The research primitive references WebFetch explicitly for user-provided URL ingestion and snippet enrichment. If the tool name does not resolve in Desktop, Step 2 of the pipeline fails silently. Prevention: validate in Phase 1; if needed, reword instructions to tool-agnostic language ("read this URL") rather than "call WebFetch."
 
-5. **File sprawl dilutes quality** — v1.1 adds exactly 2 new files: DESIGN.md and one cross-domain example. Everything else is edits to existing files. No new directories. A hiring manager who opens the repo and sees 15 files wonders which ones matter; 10 well-chosen files with zero filler signals better judgment.
+4. **Wrong ZIP structure (loose files at root)** — `newsletter-briefing.zip > SKILL.md` instead of `newsletter-briefing.zip > newsletter-briefing/ > SKILL.md`. Skill parser expects a wrapping folder. Prevention: document exact `zip -r` command in SETUP_GUIDE.md; test the upload before publishing the guide.
+
+5. **Claiming Desktop support without proving it** — README says "works in Claude Desktop" with no Desktop-generated example, no setup guide, no verification date. Prevention: generate example output from a real Desktop session; include "Verified on Claude Pro, March 2026" in docs.
 
 ---
 
 ## Implications for Roadmap
 
-Research converges on a clear, sequential 4-phase build order for v1.1. The dependency graph is explicit: DESIGN.md is the capstone and requires everything else to be proven first. Primitive refinements are prerequisites for the cross-domain demo. The cross-domain demo validates the whole system.
+Based on combined research, a 4-phase structure is recommended. The phases are ordered by dependency, not by effort. The total adaptation scope is small — the ordering matters more than the work volume.
 
-### Phase 1: Foundation — Formalize Contracts and Invariants
-**Rationale:** DESIGN.md cannot be written credibly without first extracting and verifying the data contracts and architectural rules. This is desk work (read existing files, document what you find) with no implementation risk. The contracts already exist implicitly — Phase 1 makes them explicit.
-**Delivers:** Formal contract definitions for all three primitive boundaries (ResearchItem, TLDRItem, BriefingDocument shapes), 5-8 architectural invariants with rationale, and a cross-boundary contract traceability view (research → summarize → format field mapping)
-**Addresses:** Data contracts formalization (P1), architectural invariants (P1)
-**Avoids:** Writing DESIGN.md before understanding what you have, creating coupling instead of clarity (Pitfall 2)
+### Phase 1: Validation
 
-### Phase 2: Primitive Refinement — Enhance research.md
-**Rationale:** Multi-query and dedup enhancements belong together since multi-query feeds better candidates into dedup. These are the only primitive file edits in v1.1 — keeping them in one phase reduces regression risk (one full pipeline run validates both). Enhancement scope is narrow: tighter language, one additional query angle, explicit edge case criteria for dedup.
-**Delivers:** research.md with one additional primary-source query template (4 total), explicit semantic grouping criteria in Step 5, and source authority scoring rubric formalized as a decision table
-**Addresses:** Multi-query search enhancement (P1), story deduplication enhancement (P1)
-**Avoids:** Over-engineering dedup with algorithmic complexity (Pitfall 4), adding too many queries (Pitfall 5), breaking the working pipeline (Pitfall 7)
+**Rationale:** Upload the existing skill to claude.ai and run the full pipeline before changing anything. This is a prerequisite gate. If the skill works end-to-end as-is, phases 2 and 3 shrink dramatically. If there are tool availability failures (WebFetch, Write), the changes needed become clear before implementation begins.
+**Delivers:** Empirical confirmation of Desktop behavior — which tools work, how output renders, whether description-based invocation activates reliably
+**Addresses:** Confirms ZIP structure correctness, code execution requirement, web search availability, WebFetch status
+**Avoids:** Pitfalls 1 (wrong approach), 3 (WebFetch assumption), 4 (ZIP structure), 10 (code execution)
+**Research flag:** No additional research needed. Empirical testing only. Upload and observe.
 
-### Phase 3: Validation — Cross-Domain Example
-**Rationale:** Running the enhanced skill on a non-AI topic proves generalization and serves as the integration test for Phase 2 changes. The output file is the proof — prose descriptions are not. This phase validates that multi-query works for different domains and dedup handles different story patterns. Do this before writing DESIGN.md so reuse claims are backed by evidence.
-**Delivers:** One example output in `examples/` on a completely different topic (e.g., developer tools or cloud infrastructure), and a concrete reuse scenario using an existing primitive unmodified on non-newsletter input
-**Addresses:** Cross-domain reuse demonstration (P1), second example output (P1)
-**Avoids:** Hypothetical "imagine if" reuse claims (Pitfall 3), DESIGN.md claims that contradict what the code actually does
+### Phase 2: Output Adaptation
 
-### Phase 4: Capstone — DESIGN.md and README Update
-**Rationale:** DESIGN.md synthesizes everything established in Phases 1-3 into a coherent architectural narrative. It is written last because its credibility depends on the contracts being verified (Phase 1), the primitives being validated (Phase 2), and the reuse being proven (Phase 3). The README update is one line pointing to DESIGN.md.
-**Delivers:** DESIGN.md (150 lines max) covering system philosophy, data contract cross-boundary view, architectural invariants, cross-domain reuse worked examples, contract versioning philosophy, and TLDR hiring connection. README.md with DESIGN.md pointer added.
-**Addresses:** DESIGN.md (P1), contract versioning philosophy (P2), TLDR hiring connection (P1)
-**Avoids:** Textbook architecture essay (Pitfall 1), contradicting README (Pitfall 9), file sprawl (Pitfall 6)
+**Rationale:** Once validation establishes what actually needs changing, adapt the output section. The core change is small: instruct SKILL.md to present the BriefingDocument as an Artifact. If validation reveals WebFetch is unavailable, also reword research.md to use tool-agnostic language. Keep changes minimal — the composability proof depends on the adaptation being visibly small.
+**Delivers:** End-to-end Desktop pipeline with Artifact output; any tool-name fixes identified in Phase 1
+**Addresses:** Artifact-based output (table stakes), conditional output routing (optional differentiator)
+**Avoids:** Pitfalls 5 (wall of text), 8 (over-engineering), 9 (non-skill files in ZIP)
+**Research flag:** No research needed. Standard Artifact output pattern.
+
+### Phase 3: Non-Technical UX
+
+**Rationale:** With the functional adaptation complete, optimize for the target user: a TLDR editorial teammate who has Claude Pro but has never uploaded a skill. Description tuning ensures auto-invocation works with natural language. The setup guide is the highest-portfolio-value deliverable of this phase — it demonstrates UX empathy directly.
+**Delivers:** SETUP_GUIDE.md (step-by-step Desktop installation), description refinement, example prompts
+**Addresses:** Guided first-run experience, non-technical invocation, web search prerequisite documentation
+**Avoids:** Pitfall 6 (user does not know what to say), Pitfall 2 (undocumented web search requirement)
+**Research flag:** May need empirical testing of description matching with varied phrasings. Not researchable in advance — test with real prompts.
+
+### Phase 4: Documentation and Polish
+
+**Rationale:** Documentation last because it documents what was built. The Desktop example output, README update, and DESIGN.md note depend on having a working, tested Desktop installation.
+**Delivers:** `examples/desktop-conversation.md` (real Desktop session), README Desktop section, DESIGN.md dual-surface architecture note
+**Addresses:** Proves Desktop support with evidence rather than claims
+**Avoids:** Pitfall 7 (unproven Desktop claims)
+**Research flag:** No research needed. Pure documentation.
 
 ### Phase Ordering Rationale
 
-- **Contracts before DESIGN.md:** You cannot write "here is why the architecture is shaped this way" before verifying the shape. Phase 1 is prerequisite research, not implementation.
-- **Primitive refinements before cross-domain demo:** Better multi-query and dedup produce higher-quality output on the validation topic. The demo validates the enhancements, not the original implementation.
-- **Cross-domain demo before DESIGN.md:** The reuse patterns section of DESIGN.md must describe something that works, not something that might work. Phase 3 provides the evidence Phase 4 documents.
-- **DESIGN.md last:** It is the capstone, not the foundation. Writing it first produces theory; writing it last produces documentation of proven decisions.
+- **Validation must be Phase 1.** It is the only phase that can change the scope of all subsequent phases. Building before validating is the root cause of most adaptation failures.
+- **Output adaptation before UX** because the setup guide must document the actual user experience, which depends on Artifact output being in place.
+- **Documentation last** because it can only accurately represent a completed, tested system.
+- **The small total scope is intentional.** If phases 2 and 3 together produce more new content than the original skill contains, scope has drifted. The point is minimal adaptation, maximal proof of composability.
 
 ### Research Flags
 
-Phases that follow standard patterns (skip deeper research during planning):
-- **Phase 1 (Foundation):** Pure extraction and documentation of what already exists in the codebase. No technical unknowns.
-- **Phase 2 (Primitive Refinement):** Multi-query and dedup patterns are well-researched and scoped narrowly. The one unknown is empirical (does the 4th query angle improve output?) — validate by running the skill during the phase, not by additional research.
-- **Phase 3 (Validation):** Running the skill on a new topic is empirical. No research needed — just execute and evaluate.
-- **Phase 4 (DESIGN.md):** MADR format is established. Content is determined by Phases 1-3. The only judgment call is length discipline (stay under 150 lines).
+Phases needing empirical testing (not researchable in advance):
+- **Phase 1:** WebFetch availability, Write tool behavior, description matching sensitivity — must be tested live
+- **Phase 3:** Auto-invocation with non-technical phrasings — test with real varied prompts
 
-No phases require `/gsd:research-phase` — the research is complete and the scope is fully defined.
+Phases with standard patterns (skip research):
+- **Phase 2:** Artifact output is a documented, standard Desktop capability
+- **Phase 4:** README and documentation updates — no unknowns
 
 ---
 
@@ -130,43 +172,43 @@ No phases require `/gsd:research-phase` — the research is complete and the sco
 
 | Area | Confidence | Notes |
 |------|------------|-------|
-| Stack | HIGH | v1.1 adds no new tools. Official Anthropic docs confirm the existing stack. All "what NOT to add" decisions are grounded in first-principles analysis of what Claude Skills actually execute. |
-| Features | HIGH | Feature scope is derived from direct codebase analysis (what exists) + portfolio evaluation patterns (what signals systems thinking). The P1/P2 prioritization is opinionated but defensible. |
-| Architecture | HIGH | ARCHITECTURE.md includes field-by-field contract verification from reading actual source files. The "most v1.1 requirements are already implemented" finding is a primary-source conclusion, not inference. |
-| Pitfalls | HIGH | Pitfalls are grounded in ADR literature, portfolio evaluation research, and direct analysis of the existing codebase's strengths. The three critical pitfalls are consistent across all four research files independently. |
+| Stack | HIGH | Skills ZIP upload confirmed via official Anthropic Help Center docs. Zero new dependencies. |
+| Features | HIGH | Table stakes and differentiators derived directly from official Skills documentation and codebase analysis. Clear scope. |
+| Architecture | HIGH | Agent Skills standard shared between Claude Code and Desktop confirmed via official docs. Sub-file references in ZIP confirmed. Single-skill dual-surface approach is sound. |
+| Pitfalls | MEDIUM | Critical pitfalls (wrong approach, web search degradation) well-documented and actionable. Tool sandbox behavior (WebFetch, Write in Desktop) is LOW confidence — not documented for Desktop, requires empirical validation. |
 
-**Overall confidence:** HIGH
+**Overall confidence: MEDIUM-HIGH**
+
+The platform mechanics (ZIP upload, frontmatter support, Artifact output) are HIGH confidence. The tool-level sandbox behavior is LOW confidence and is the primary risk. This is an acceptable distribution: the unknowns are bounded, testable in Phase 1, and do not block the overall strategy.
 
 ### Gaps to Address
 
-- **DESIGN.md length discipline:** The 150-line target is a judgment call. The content (contracts, invariants, reuse, hiring connection) may resist that compression. If so, cut the hiring connection section (weakest standalone value) or the contract versioning philosophy. Keep the invariants and cross-boundary contract view — those are the highest-signal sections.
-- **Cross-domain example topic selection:** FEATURES.md recommends "developer tools" or "cloud infrastructure" as the validation topic. PITFALLS.md warns that the research primitive has newsletter-specific assumptions. The recommended approach (use summarize.md on non-newsletter input rather than running the full pipeline on a new topic) is the safer proof of composability — validate this during Phase 3 before committing to an approach.
-- **README length constraint:** PITFALLS.md warns to keep README under 100 lines after the DESIGN.md pointer addition. The existing README is 88 lines. A single pointer line keeps this under budget — but verify before shipping.
+- **WebFetch in Desktop sandbox:** Undocumented. Must test in Phase 1. If unavailable, reword research.md instructions to tool-agnostic language. Low effort fix if needed.
+- **`allowed-tools` enforcement in Desktop:** Confirmed to be parsed; unclear whether Desktop enforces pre-approval or treats it as advisory. Test during Phase 1 validation.
+- **Write tool routing in Desktop:** May produce Artifacts automatically, or may be unavailable. Determines whether Phase 2 output adaptation is one line or slightly more complex.
+- **Description matching sensitivity:** How precisely Desktop matches user messages to skill descriptions is undocumented. Test with at least five varied natural-language phrasings during Phase 3.
+- **Rate limiting at scale:** The full pipeline (5+ web searches, summarize, format) is token-intensive. Non-technical users on Pro may hit limits after 2-3 briefings per day. Document, do not attempt to solve.
 
 ---
 
 ## Sources
 
 ### Primary (HIGH confidence)
-- Direct codebase analysis — `SKILL.md`, `skills/research.md`, `skills/summarize.md`, `skills/format.md`, `skills/voice.md`, `README.md` (all primary sources from this project)
-- [Claude Code Skills Documentation](https://code.claude.com/docs/en/skills) — SKILL.md format, capabilities, constraints
-- [Skill Authoring Best Practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) — progressive disclosure, conciseness guidance
-- [MADR — Markdown Architectural Decision Records](https://adr.github.io/madr/) — ADR format for DESIGN.md structure
+- [How to create custom Skills - Claude Help Center](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) — ZIP structure, wrapping folder requirement, upload process, frontmatter support
+- [Use Skills in Claude - Claude Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude) — Platform support (claude.ai confirmed), auto-invocation mechanism, code execution requirement
+- [Extend Claude with skills - Claude Code Docs](https://code.claude.com/docs/en/skills) — Full SKILL.md specification, allowed-tools, sub-file references, Agent Skills standard
 
 ### Secondary (MEDIUM confidence)
-- [RAG Multi-Query Rewrite Strategy — ACM](https://dl.acm.org/doi/10.1145/3728199.3728221) — multi-query diversity improves recall; informs 4-5 query cap decision
-- [Newscatcher: Articles Deduplication](https://www.newscatcherapi.com/docs/v3/documentation/guides-and-concepts/articles-deduplication) — 80% of news articles are duplicates; dedup is the primary quality gate
-- [DMQR-RAG: Diverse Multi-Query Rewriting in RAG](https://openreview.net/forum?id=lz936bYmb3) — query diversity over quantity; supports 4-query cap
-- [matklad: ARCHITECTURE.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) — bird's eye overview, codemap, invariants pattern for DESIGN.md
-- [AWS: Architecture Decision Records Best Practices](https://aws.amazon.com/blogs/architecture/master-architecture-decision-records-adrs-best-practices-for-effective-decision-making/) — ADR conciseness and focus guidance
+- [Enabling and using web search - Claude Help Center](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search) — Plan availability for web search
+- [What are artifacts? - Claude Help Center](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) — Artifact capabilities, document panel behavior
+- Direct codebase analysis (SKILL.md, skills/*.md, DESIGN.md) — architecture portability assessment
 
-### Tertiary (MEDIUM/lower confidence)
-- [Duplicate Detection with GenAI — Medium](https://medium.com/data-science/duplicate-detection-with-genai-ba2b4f7845e7) — LLM-based dedup at small scale is viable; confirms prompt-based approach
-- [Reusable AI Agent Skills — DEV Community](https://dev.to/dmgjdagooc/the-rise-of-reusable-ai-agent-skills-how-skillssh-and-anthropic-are-changing-the-way-we-build-242d) — cross-domain skill reuse patterns
-- [8Seneca: Software Engineer Portfolio Guide](https://www.8seneca.com/en/blog/technology/software-engineer-portfolio-guide-what-to-include-and-what-to-avoid) — portfolio quality over quantity; informs file count discipline
-- [Springer: Cross-Domain Reuse Lessons Learned](https://link.springer.com/chapter/10.1007/978-3-642-38977-1_8) — genuine vs. forced reuse distinction
+### Tertiary (LOW confidence — needs validation)
+- WebFetch availability in Desktop skill sandbox — not documented; inferred from Claude Code docs
+- Write tool behavior in Desktop skill sandbox — may route to Artifacts or be unavailable
+- Exact auto-invocation matching thresholds — behavior undocumented, needs empirical testing
 
 ---
 
-*Research completed: 2026-03-13*
+*Research completed: 2026-03-14*
 *Ready for roadmap: yes*
