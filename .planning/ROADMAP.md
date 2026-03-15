@@ -33,7 +33,7 @@
 
 **Milestone Goal:** Port the newsletter briefing skill to Claude Desktop so non-technical TLDR teammates can genuinely use it — same primitives, new surface. The composability proof IS the minimal adaptation.
 
-- [ ] **Phase 10: Desktop Validation** — Upload existing skill to Desktop and verify end-to-end pipeline behavior
+- [x] **Phase 10: Desktop Validation** — Upload existing skill to Desktop and verify end-to-end pipeline behavior (completed 2026-03-14)
 - [ ] **Phase 11: Output Adaptation** — Adapt output delivery for Artifact rendering with environment-aware routing
 - [ ] **Phase 12: Non-Technical UX** — Setup guide and invocation tuning for non-technical Desktop users
 - [ ] **Phase 13: Documentation and Polish** — Desktop example, README update, DESIGN.md dual-surface note
@@ -52,7 +52,7 @@
 **Plans**: 1 plan
 
 Plans:
-- [ ] 10-01-PLAN.md — Package skill ZIP, upload to Desktop, validate full pipeline, write report
+- [x] 10-01-PLAN.md — Package skill ZIP, upload to Desktop, validate full pipeline, write report (completed 2026-03-14)
 
 ### Phase 11: Output Adaptation
 **Goal**: Users get briefing output as a viewable, copyable, downloadable Artifact in Desktop while CLI output remains unchanged
@@ -110,7 +110,7 @@ Phases execute in numeric order: 10 > 11 > 12 > 13
 | 7. Research Enhancement | v1.1 | 1/1 | Complete | 2026-03-14 |
 | 8. Cross-Domain Validation | v1.1 | 1/1 | Complete | 2026-03-14 |
 | 9. DESIGN.md Capstone | v1.1 | 1/1 | Complete | 2026-03-14 |
-| 10. Desktop Validation | v2.0 | 0/1 | Not started | - |
+| 10. Desktop Validation | v2.0 | 1/1 | Complete | 2026-03-14 |
 | 11. Output Adaptation | v2.0 | 0/1 | Not started | - |
 | 12. Non-Technical UX | v2.0 | 0/1 | Not started | - |
 | 13. Documentation and Polish | v2.0 | 0/1 | Not started | - |
