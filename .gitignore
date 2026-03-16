@@ -3,3 +3,7 @@ output/*.md
 
 # Build artifacts
 dist/
+
+# Internal development scaffolding
+.claude/
+.planning/
