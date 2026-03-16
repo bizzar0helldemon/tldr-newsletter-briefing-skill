@@ -5,29 +5,29 @@
 See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Core value:** Demonstrate composable systems thinking -- small, reusable primitives that combine into powerful capabilities
-**Current focus:** Phase 11 — Output Adaptation
+**Current focus:** Phase 12 — Non-Technical UX
 
 ## Current Position
 
-Phase: 10 of 13 (Desktop Validation)
+Phase: 11 of 13 (Output Adaptation)
 Plan: 1 of 1 in current phase
 Status: Phase complete
-Last activity: 2026-03-14 — Completed 10-01-PLAN.md
+Last activity: 2026-03-16 — Completed 11-01-PLAN.md
 
-Progress: [██████████████░░░░░░] 74% (14/17 plans across all milestones)
+Progress: [███████████████░░░░░] 79% (15/17 plans across all milestones)
 
 ## Milestones
 
 - ✅ v1.0 Core Skill — shipped 2026-03-13 (phases 1-5, 9 plans)
 - ✅ v1.1 Architecture Depth and Documentation — shipped 2026-03-14 (phases 6-9, 4 plans)
-- 🚧 v2.0 Claude Desktop Adaptation — in progress (phases 10-13, 4 plans, 1/4 complete)
+- 🚧 v2.0 Claude Desktop Adaptation — in progress (phases 10-13, 4 plans, 2/4 complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 15
 - Average duration: 2 min
-- Total execution time: 28 min
+- Total execution time: 29 min
 
 **By Phase:**
 
@@ -43,6 +43,7 @@ Progress: [██████████████░░░░░░] 74% (14
 | 8. Cross-Domain Validation | 1/1 | 2 min | 2 min |
 | 9. DESIGN.md Capstone | 1/1 | 1 min | 1 min |
 | 10. Desktop Validation | 1/1 | 8 min | 8 min |
+| 11. Output Adaptation | 1/1 | 1 min | 1 min |
 
 ## Accumulated Context
 
@@ -50,9 +51,10 @@ Progress: [██████████████░░░░░░] 74% (14
 
 Full decision log in PROJECT.md Key Decisions table.
 Recent:
+- Natural-language Artifact instruction over XML antArtifact tags for robustness
+- Explicit environment labels over capability-probing conditionals for output routing
 - Claude Desktop as second surface (non-technical users are #1 hiring signal)
 - Forward-slash paths required in ZIP for Claude Desktop compatibility
-- PowerShell .NET ZipFile API over Compress-Archive to control path separators
 
 ### Pending Todos
 
@@ -65,6 +67,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-14
-Stopped at: Phase 10 complete, ready to plan Phase 11 (Output Adaptation)
+Last session: 2026-03-16
+Stopped at: Phase 11 complete, ready to plan Phase 12 (Non-Technical UX)
 Resume file: None
