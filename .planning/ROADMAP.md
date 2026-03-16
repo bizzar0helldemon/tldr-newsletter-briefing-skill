@@ -79,7 +79,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 12-01: Setup guide and invocation tuning
+- [ ] 12-01-PLAN.md — Optimize description for auto-invocation, create SETUP.md guide, rebuild ZIP
 
 ### Phase 13: Documentation and Polish
 **Goal**: Desktop support is proven with evidence, not claims — real example output, parallel README section, architecture documentation
