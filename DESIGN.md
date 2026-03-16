@@ -57,6 +57,13 @@ Each primitive's full contract is defined in its own file (`skills/*.md`). This 
 **Rationale:** Markdown is portable, reviewable in any text editor, and version-controllable. Any team member can read and edit output without accounts, tooling, or training. Zero-dependency skills are easier to share, fork, and maintain on a small team.
 **Consequences:** No structured querying or rich formatting. Newsletter content does not need either -- markdown is the native format for editorial workflows.
 
+### Decision 6: Explicit Environment Labels Over Capability Probing
+
+**Context:** The skill needs different output behavior on CLI (write a file to disk) vs Desktop (present an Artifact). Two approaches: capability-probing conditionals ("if file writing is available, write; otherwise display inline") or explicit environment labels in the SKILL.md output section with named paths per surface.
+**Decision:** Explicit environment labels. SKILL.md's output section names each surface ("Claude.ai / Desktop", "Claude Code / CLI") with specific instructions for each.
+**Rationale:** Deterministic -- Claude knows which surface it is running on and follows the labeled path directly. Capability-probing introduces ambiguity (what if file writing is available but the user expects an Artifact?). Labels also make dual-surface design visible to anyone reading the skill file -- the routing logic is documentation, not hidden runtime behavior.
+**Consequences:** Adding a new surface (e.g., API, Slack bot) means adding a new labeled section to SKILL.md's output block. This is deliberate -- each surface's behavior is documented explicitly rather than inferred. Tradeoff: slightly more text in SKILL.md, but every output path is readable without running the skill.
+
 ## Why This Architecture Fits TLDR
 
 | Decision | Hiring Need | Evidence |
@@ -65,3 +72,4 @@ Each primitive's full contract is defined in its own file (`skills/*.md`). This 
 | Reference files | "Non-technical teammates can use and understand" | Each primitive is a readable markdown file with plain-English instructions, not code -- an editor or marketer can open `skills/summarize.md` and understand exactly what it does |
 | Structured contracts | "Connect AI to HubSpot, Slack, Sponsy" | The contract pattern means any system producing `ResearchItem[]` plugs into the summarize/format pipeline -- swap the research source without touching downstream primitives |
 | Markdown output | "24-person team, no dedicated engineers" | Output requires no tooling, accounts, or infrastructure to use -- open the file, edit, publish |
+| Dual-surface output routing | "Build composable skills for non-technical teammates" | Same three primitives serve a developer CLI and a non-technical Desktop user -- `examples/` contains output from both surfaces, produced by the same SKILL.md |
