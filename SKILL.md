@@ -58,9 +58,24 @@ Full instructions: [skills/format.md](skills/format.md)
 Generate the filename by lowercasing the topic and replacing spaces with hyphens.
 Example: "AI Agents" becomes `ai-agents-briefing.md`.
 
+### Claude.ai / Desktop
+
+Present the final briefing as a markdown Artifact titled "TLDR Briefing: {topic}".
+The Artifact should contain the complete briefing document. In the chat message,
+display only the summary below -- do NOT repeat the full briefing in chat.
+
+### Claude Code / CLI
+
 Write the final briefing to `output/{slug}-briefing.md`.
 
-After writing the file, present a summary to the user:
+### Fallback
+
+If neither Artifacts nor file writing is available, display the full briefing
+directly in the chat message.
+
+### Summary
+
+After delivering the briefing via any path above, present this summary in chat:
 
 ```
 **Briefing Complete**
@@ -68,5 +83,5 @@ After writing the file, present a summary to the user:
 - **Audience:** {audience}
 - **Items:** {count} ({N} full entries, {M} quick links)
 - **Categories:** {list of categories that have items}
-- **Output:** `output/{slug}-briefing.md`
+- **Output:** Artifact (Desktop) or `output/{slug}-briefing.md` (CLI)
 ```
