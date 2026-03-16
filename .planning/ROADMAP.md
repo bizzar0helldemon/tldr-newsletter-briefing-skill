@@ -65,7 +65,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 11-01: Artifact output and environment routing
+- [ ] 11-01-PLAN.md — Dual-surface output routing (Artifact for Desktop, file-write for CLI) and ZIP re-package
 
 ### Phase 12: Non-Technical UX
 **Goal**: A non-technical TLDR teammate can install and use the skill from scratch without developer assistance
