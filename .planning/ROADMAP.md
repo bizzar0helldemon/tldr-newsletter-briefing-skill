@@ -92,7 +92,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 13-01: Desktop example and documentation updates
+- [ ] 13-01-PLAN.md — Desktop example, README dual Quick Start, DESIGN.md Decision 6
 
 ## Progress
 
