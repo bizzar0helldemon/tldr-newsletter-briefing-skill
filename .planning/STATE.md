@@ -5,29 +5,29 @@
 See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Core value:** Demonstrate composable systems thinking -- small, reusable primitives that combine into powerful capabilities
-**Current focus:** Phase 12 — Non-Technical UX
+**Current focus:** All phases complete
 
 ## Current Position
 
-Phase: 12 of 13 (Non-Technical UX)
+Phase: 13 of 13 (Documentation and Polish)
 Plan: 1 of 1 in current phase
-Status: Phase complete
-Last activity: 2026-03-16 — Completed 12-01-PLAN.md
+Status: Phase complete -- all milestones shipped
+Last activity: 2026-03-16 -- Completed 13-01-PLAN.md
 
-Progress: [████████████████░░░░] 84% (16/17 plans across all milestones)
+Progress: [████████████████████] 100% (17/17 plans across all milestones)
 
 ## Milestones
 
-- ✅ v1.0 Core Skill — shipped 2026-03-13 (phases 1-5, 9 plans)
-- ✅ v1.1 Architecture Depth and Documentation — shipped 2026-03-14 (phases 6-9, 4 plans)
-- 🚧 v2.0 Claude Desktop Adaptation — in progress (phases 10-13, 4 plans, 3/4 complete)
+- v1.0 Core Skill -- shipped 2026-03-13 (phases 1-5, 9 plans)
+- v1.1 Architecture Depth and Documentation -- shipped 2026-03-14 (phases 6-9, 4 plans)
+- v2.0 Claude Desktop Adaptation -- shipped 2026-03-16 (phases 10-13, 4 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 16
+- Total plans completed: 17
 - Average duration: 2 min
-- Total execution time: 30 min
+- Total execution time: 37 min
 
 **By Phase:**
 
@@ -45,6 +45,7 @@ Progress: [████████████████░░░░] 84% (16
 | 10. Desktop Validation | 1/1 | 8 min | 8 min |
 | 11. Output Adaptation | 1/1 | 1 min | 1 min |
 | 12. Non-Technical UX | 1/1 | 1 min | 1 min |
+| 13. Documentation and Polish | 1/1 | 7 min | 7 min |
 
 ## Accumulated Context
 
@@ -52,8 +53,9 @@ Progress: [████████████████░░░░] 84% (16
 
 Full decision log in PROJECT.md Key Decisions table.
 Recent:
+- Decision 6: Explicit environment labels over capability-probing conditionals for output routing
+- Conversation example format for Desktop output (session metadata + activity summary + full briefing)
 - Natural-language Artifact instruction over XML antArtifact tags for robustness
-- Explicit environment labels over capability-probing conditionals for output routing
 - Claude Desktop as second surface (non-technical users are #1 hiring signal)
 - Forward-slash paths required in ZIP for Claude Desktop compatibility
 - Separate SETUP.md over inline README section for audience separation
@@ -65,10 +67,10 @@ None.
 
 ### Blockers/Concerns
 
-- WebFetch availability in Desktop sandbox is unconfirmed (not tested in Phase 10 -- research.md uses WebSearch as primary)
+None -- all milestones complete.
 
 ## Session Continuity
 
 Last session: 2026-03-16
-Stopped at: Phase 12 complete, ready to plan Phase 13 (Final Polish)
+Stopped at: All phases complete. Project ready for submission.
 Resume file: None
