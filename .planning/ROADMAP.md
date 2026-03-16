@@ -4,7 +4,7 @@
 
 - ✅ **v1.0 Core Skill** — Phases 1-5 (shipped 2026-03-13)
 - ✅ **v1.1 Architecture Depth and Documentation** — Phases 6-9 (shipped 2026-03-14)
-- 🚧 **v2.0 Claude Desktop Adaptation** — Phases 10-13 (in progress)
+- ✅ **v2.0 Claude Desktop Adaptation** — Phases 10-13 (shipped 2026-03-16)
 
 ## Phases
 
@@ -29,14 +29,15 @@
 
 </details>
 
-### 🚧 v2.0 Claude Desktop Adaptation (In Progress)
+<details>
+<summary>✅ v2.0 Claude Desktop Adaptation (Phases 10-13) — SHIPPED 2026-03-16</summary>
 
-**Milestone Goal:** Port the newsletter briefing skill to Claude Desktop so non-technical TLDR teammates can genuinely use it — same primitives, new surface. The composability proof IS the minimal adaptation.
+- [x] Phase 10: Desktop Validation (1/1 plan) — completed 2026-03-14
+- [x] Phase 11: Output Adaptation (1/1 plan) — completed 2026-03-16
+- [x] Phase 12: Non-Technical UX (1/1 plan) — completed 2026-03-16
+- [x] Phase 13: Documentation and Polish (1/1 plan) — completed 2026-03-16
 
-- [x] **Phase 10: Desktop Validation** — Upload existing skill to Desktop and verify end-to-end pipeline behavior (completed 2026-03-14)
-- [x] **Phase 11: Output Adaptation** — Adapt output delivery for Artifact rendering with environment-aware routing (completed 2026-03-16)
-- [x] **Phase 12: Non-Technical UX** — Setup guide and invocation tuning for non-technical Desktop users (completed 2026-03-16)
-- [ ] **Phase 13: Documentation and Polish** — Desktop example, README update, DESIGN.md dual-surface note
+</details>
 
 ## Phase Details
 
@@ -92,7 +93,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 13-01-PLAN.md — Desktop example, README dual Quick Start, DESIGN.md Decision 6
+- [x] 13-01-PLAN.md — Desktop example, README dual Quick Start, DESIGN.md Decision 6 (completed 2026-03-16)
 
 ## Progress
 
@@ -113,4 +114,4 @@ Phases execute in numeric order: 10 > 11 > 12 > 13
 | 10. Desktop Validation | v2.0 | 1/1 | Complete | 2026-03-14 |
 | 11. Output Adaptation | v2.0 | 1/1 | Complete | 2026-03-16 |
 | 12. Non-Technical UX | v2.0 | 1/1 | Complete | 2026-03-16 |
-| 13. Documentation and Polish | v2.0 | 0/1 | Not started | - |
+| 13. Documentation and Polish | v2.0 | 1/1 | Complete | 2026-03-16 |
