@@ -2,11 +2,11 @@
 name: newsletter-briefing
 description: >
   Generates a TLDR-style newsletter briefing on a given topic. Use when asked
-  to create a newsletter briefing, tech roundup, curated summary, or digest of
-  recent developments. Accepts a topic (required) and target audience (optional,
-  defaults to "software engineers"). Researches current news via web search,
-  summarizes each item in TLDR's signature concise style, and formats into a
-  categorized, publication-ready markdown draft.
+  to create a newsletter briefing, tech roundup, news digest, curated summary,
+  or report on recent developments in any tech area. Accepts a topic (required)
+  and target audience (optional, defaults to "software engineers"). Researches
+  current news via web search, summarizes each item in TLDR's concise style,
+  and formats a categorized, publication-ready draft.
 allowed-tools: WebSearch, WebFetch, Read, Write
 ---
 
