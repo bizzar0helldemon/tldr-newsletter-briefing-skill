@@ -35,7 +35,7 @@
 
 - [x] **Phase 10: Desktop Validation** — Upload existing skill to Desktop and verify end-to-end pipeline behavior (completed 2026-03-14)
 - [x] **Phase 11: Output Adaptation** — Adapt output delivery for Artifact rendering with environment-aware routing (completed 2026-03-16)
-- [ ] **Phase 12: Non-Technical UX** — Setup guide and invocation tuning for non-technical Desktop users
+- [x] **Phase 12: Non-Technical UX** — Setup guide and invocation tuning for non-technical Desktop users (completed 2026-03-16)
 - [ ] **Phase 13: Documentation and Polish** — Desktop example, README update, DESIGN.md dual-surface note
 
 ## Phase Details
@@ -79,7 +79,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 12-01-PLAN.md — Optimize description for auto-invocation, create SETUP.md guide, rebuild ZIP
+- [x] 12-01-PLAN.md — Optimize description for auto-invocation, create SETUP.md guide, rebuild ZIP (completed 2026-03-16)
 
 ### Phase 13: Documentation and Polish
 **Goal**: Desktop support is proven with evidence, not claims — real example output, parallel README section, architecture documentation
@@ -112,5 +112,5 @@ Phases execute in numeric order: 10 > 11 > 12 > 13
 | 9. DESIGN.md Capstone | v1.1 | 1/1 | Complete | 2026-03-14 |
 | 10. Desktop Validation | v2.0 | 1/1 | Complete | 2026-03-14 |
 | 11. Output Adaptation | v2.0 | 1/1 | Complete | 2026-03-16 |
-| 12. Non-Technical UX | v2.0 | 0/1 | Not started | - |
+| 12. Non-Technical UX | v2.0 | 1/1 | Complete | 2026-03-16 |
 | 13. Documentation and Polish | v2.0 | 0/1 | Not started | - |
