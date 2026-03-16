@@ -1,5 +1,28 @@
 # Milestones
 
+## v2.0 — Claude Desktop Adaptation (Shipped: 2026-03-16)
+
+**Delivered:** Ported the newsletter briefing skill to Claude Desktop so non-technical TLDR teammates can use it — same composable primitives, new surface, proving the architecture works across delivery environments.
+
+**Phases:** 10-13 (4 plans total)
+**Duration:** 3 days (2026-03-14 → 2026-03-16)
+**Files modified:** 22 (+1,771 / -42 lines)
+**Git range:** `feat(10-01)` → `docs(phase-13)`
+
+**Key accomplishments:**
+- Packaged skill as ZIP with forward-slash paths for Claude Desktop upload
+- Validated full pipeline (research > summarize > format) runs end-to-end in Desktop without code changes
+- Added dual-surface output routing: Artifact for Desktop, file-write for CLI, inline fallback
+- Created SETUP.md for non-technical users (zero to working skill without developer assistance)
+- Captured real Desktop session example (6 items on AI agent benchmarks)
+- Added Decision 6 to DESIGN.md: Explicit Environment Labels Over Capability Probing
+
+**Requirements delivered:** PKG-01 through PKG-03, OUT-01 through OUT-03, UX-01 through UX-04, DOC-01 through DOC-03 (13 total)
+
+**What's next:** Project complete. All 3 milestones shipped. Ready for portfolio submission.
+
+---
+
 ## v1.1 — Architecture Depth and Documentation (Shipped: 2026-03-14)
 
 **Delivered:** Deepened the portfolio piece from "I built a thing" to "I think in systems" with explicit data contracts, cross-domain reuse proof, enhanced research, and a DESIGN.md capstone connecting architecture to TLDR's hiring needs.

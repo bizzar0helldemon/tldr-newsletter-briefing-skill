@@ -26,20 +26,12 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 - ✓ Multi-query search strategy expanded from 3 to 5 angles (primary-source + analysis/implications) — v1.1
 - ✓ DESIGN.md documenting 5 architectural decisions in ADR format with cross-boundary contract view — v1.1
 - ✓ DESIGN.md connects design choices to TLDR's hiring needs via 4-row evidence table — v1.1
-
-## Current Milestone: v2.0 Claude Desktop Adaptation
-
-**Goal:** Port the newsletter briefing skill to Claude Desktop so non-technical TLDR teammates can genuinely use it — same primitives, new surface.
-
-**Target features:**
-- Ready-to-use Claude Desktop project folder (download/clone and open)
-- First-run guided onboarding experience for new users
-- Simple "type topic, get briefing" flow after onboarding
-- Both CLI-compatible and Desktop-optimized output formats
-- Setup documentation explaining how it works
-- Primitives adapted as Desktop project knowledge files
-
-### Active
+- ✓ Skill packaged as ZIP for Claude Desktop upload with correct wrapping folder structure — v2.0
+- ✓ Full pipeline runs end-to-end in Desktop without code changes — v2.0
+- ✓ Dual-surface output routing: Artifact for Desktop, file-write for CLI — v2.0
+- ✓ Non-technical setup guide (SETUP.md) enables zero-to-working skill without developer assistance — v2.0
+- ✓ Desktop conversation example with real session output proves dual-surface capability — v2.0
+- ✓ DESIGN.md Decision 6: Explicit environment labels over capability probing — v2.0
 
 ### Out of Scope
 
@@ -57,11 +49,11 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 - **Prior experience:** Builder has previously created a voice-capture workflow for manuscript editing (Bravesmith project), demonstrating transferable skill in matching and generating with a specific voice.
 - **Job posting emphasis:** Modular Claude Skills, composable primitives, non-technical user enablement, clean abstractions, and documentation. The role connects AI to core systems and creates reusable building blocks.
 - **Success criteria from job posting:** Skills library that ships, non-technical users building things, autonomous agents in production, reproducible development environment.
-- **Current state:** Shipped v1.1 with 1,278 LOC markdown. Tech stack: Claude Code SKILL.md + composable primitives. 2 example outputs (AI agents, developer tools). Full documentation chain (README → DESIGN.md → skills/*.md). v2.0 targets Claude Desktop as second delivery surface for non-technical users.
+- **Current state:** Shipped v2.0 with dual-surface delivery. Tech stack: Claude Code SKILL.md + composable primitives + Claude Desktop ZIP. 3 example outputs (AI agents CLI, developer tools CLI, AI agents Desktop). Full documentation chain (README → DESIGN.md → SETUP.md → skills/*.md). All 3 milestones complete — project ready for portfolio submission.
 
 ## Constraints
 
-- **Deliverable format:** Claude Code SKILL.md + Claude Desktop project + composable sub-skills — dual-surface delivery
+- **Deliverable format:** Claude Code SKILL.md + Claude Desktop Skills ZIP + composable sub-skills — dual-surface delivery
 - **Portability:** Use Claude's native capabilities (web search, structured output) over external dependencies
 - **Quality bar:** Production-quality — no placeholders, TODOs, or rough edges. Every file should be polished enough for a hiring manager to read.
 - **Scope:** Single skill with clear composable architecture, not a full skills library
@@ -79,8 +71,11 @@ Demonstrate that the builder thinks in composable systems — small, reusable pr
 | ASCII contract view over Mermaid diagrams | Renders in any markdown viewer without tooling; universal compatibility | ✓ Good — works in GitHub, VS Code, plain text |
 | 4-phase v1.1 structure (contracts → research → demo → DESIGN.md) | Each phase builds on prior: contracts enable traceability, research enables demo, demo enables DESIGN.md evidence | ✓ Good — linear dependency chain executed cleanly |
 
----
-| Claude Desktop as second surface | Non-technical users are the #1 hiring signal; Desktop is their natural interface | — Pending |
+| Claude Desktop as second surface | Non-technical users are the #1 hiring signal; Desktop is their natural interface | ✓ Good — same SKILL.md serves both CLI and Desktop |
+| Forward-slash ZIP paths | Claude Desktop cannot resolve backslash paths in ZIP entries | ✓ Good — .NET ZipFile API for reliable cross-platform paths |
+| Natural-language Artifact instruction | More robust than XML antArtifact tags across Claude versions | ✓ Good — deterministic Artifact rendering in Desktop |
+| Explicit environment labels over capability probing | Deterministic routing — Claude knows its surface and follows the labeled path | ✓ Good — Decision 6 in DESIGN.md |
+| Separate SETUP.md from README | Audience separation — hiring manager reads README, non-technical user reads SETUP.md | ✓ Good — clean separation, README links to SETUP.md |
 
 ---
-*Last updated: 2026-03-14 after v2.0 milestone start*
+*Last updated: 2026-03-16 after v2.0 milestone completion*
